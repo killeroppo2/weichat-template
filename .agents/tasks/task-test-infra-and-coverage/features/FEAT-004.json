@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Complete test coverage for behaviors (page-status, auth-guard, list-page, form-page) and components (app-card, app-empty, app-filter-bar, app-search, app-status, app-upload). Also test config/env.js and config/index.js, and constants modules.",
+  "status": "completed",
+  "steps": [
+    "Create __tests__/behaviors/page-status.test.js: Simulate a mini-program page using the behavior. Test setPageLoading, setPageError, clearPageError, setPageEmpty, clearPageEmpty - each should update data correctly. The Behavior() global should return an object with data and methods that can be tested.",
+    "Create __tests__/behaviors/auth-guard.test.js: Test requireAuth returns true when session exists, false and triggers redirect when not. Test redirectIfGuest behavior. Mock getCurrentPages, ensureAuthorized, redirectTo.",
+    "Create __tests__/behaviors/list-page.test.js: Test resetListState clears list and resets pagination. Test appendList adds items, updates pagination page/total/finished correctly - test finished=true when items < pageSize and when list >= total. Test setRefreshing toggles flag.",
+    "Create __tests__/behaviors/form-page.test.js: Test setFormValue updates form field via setData path. Test validateForm with required rules - returns false and shows error for empty required field, returns true when all required fields present.",
+    "Create __tests__/components/app-card.test.js: Test Component definition has correct properties (title, desc, extra) with correct types and defaults.",
+    "Create __tests__/components/app-empty.test.js: Test properties (title, desc, actionText) defaults. Test handleAction triggers 'action' event.",
+    "Create __tests__/components/app-filter-bar.test.js: Test properties (options, value). Test handleSelect triggers 'change' event with selected value from dataset.",
+    "Create __tests__/components/app-search.test.js: Test properties (value, placeholder). Test handleInput triggers 'change', handleConfirm triggers 'search', handleClear triggers 'clear'.",
+    "Create __tests__/components/app-status.test.js: Test properties (loading, errorMessage, emptyMessage, loadingText) types and defaults.",
+    "Create __tests__/components/app-upload.test.js: Test properties (files). Test handleChoose calls wx.chooseMedia and triggers 'change' event on success.",
+    "Create __tests__/config/env.test.js: Test getRuntimeEnvVersion returns 'develop' when wx is undefined or getAccountInfoSync fails. Test resolveEnvConfig returns correct environment config for each envVersion.",
+    "Create __tests__/config/index.test.js: Test getRuntimeConfig returns all expected fields (appName, cloud, api, features, env). Test features defaults (orderDataSource:'mock', uploadProvider:'mock').",
+    "Create __tests__/constants/ tests for api.js, auth.js, order.js, routes.js, storage.js - verify exported constants have expected keys and values (prevents accidental deletion of constants).",
+    "Run npx jest --coverage to confirm overall project coverage is 90%+."
+  ],
+  "acceptance_criteria": [
+    "All behavior tests pass and each behavior file shows 90%+ coverage",
+    "All component tests pass and each component file shows 90%+ coverage",
+    "Config and constants tests pass with 90%+ coverage",
+    "Overall project coverage (lines) is 90% or above",
+    "Tests verify intent: form validation test checks that user gets feedback on invalid input, auth-guard test checks unauthorized users cannot proceed, list-page test checks pagination termination logic"
+  ],
+  "verification": [
+    "Run 'npx jest --coverage' - all tests pass, overall line coverage reported at 90%+"
+  ],
+  "blocked_reason": null,
+  "findings": "Component files do not export anything - they just call Component(). Tests must access the config via global.Component.mock.calls[0][0] after requiring the file. All 335 tests pass. Coverage: 97.73% statements, 89.78% branches, 97.47% functions, 97.72% lines."
+}

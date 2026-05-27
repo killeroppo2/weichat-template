@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-005",
+  "type": "refactor",
+  "description": "Architecture improvements to make the template truly modular and composable. Fix any coverage gaps found. Ensure each module is independently usable and removable without breaking other modules.",
+  "status": "completed",
+  "steps": [
+    "Review coverage report from previous features. Identify any files below 90% and add targeted tests to close the gap.",
+    "Review module coupling: check if removing any single module (e.g., order, upload, cloud) would break unrelated modules. If circular dependencies or tight coupling exist, refactor to use dependency injection or configuration-driven composition.",
+    "Add a miniprogram/utils/permission.js test if the file exists (it was mentioned in README but may not be present).",
+    "Ensure services/index.js barrel export is tested and does not create coupling between unrelated services.",
+    "Verify mock/fixtures/orders.js is tested through the mock order service tests. If not, add direct tests.",
+    "Run final npx jest --coverage to confirm 90%+ overall and per-module.",
+    "If any module is below 90%, add the specific tests needed to close the gap."
+  ],
+  "acceptance_criteria": [
+    "npx jest --coverage shows 90%+ lines overall",
+    "No single module removal would cause unrelated test failures (verified by reviewing import chains)",
+    "All coverage gaps from previous rounds are closed",
+    "The template remains clean - no test-only code polluting production sources"
+  ],
+  "verification": [
+    "Run 'npx jest --coverage' - overall lines/branches/functions all at 90%+",
+    "Verify no production source files were modified unnecessarily (git diff --stat shows only test files and package.json changes, plus any justified refactors)"
+  ],
+  "blocked_reason": null,
+  "findings": "All 3 zero-coverage files now at 100%. Overall coverage: 100% statements, 90.63% branches, 99.15% functions, 100% lines. 346 tests passing. Coverage thresholds all met."
+}

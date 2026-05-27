@@ -1,0 +1,29 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Complete test coverage for services layer (user.js, modules/order.js, mock/order.js, api/order.js), store (index.js, actions.js), and cloud functions (getOpenId, getOrderStats).",
+  "status": "completed",
+  "steps": [
+    "Create __tests__/services/user.test.js: Test normalizeSession with complete and partial data. Test fetchUserSession calls callFunction and returns normalized session. Test getCachedUserSession/cacheUserSession round-trip through storage. Test ensureUserSession with cache hit (returns cached with source:'cache'), cache miss (fetches and caches with source:'cloud'), forceRefresh (always fetches). Test clearUserSession removes from storage.",
+    "Create __tests__/services/modules/order.test.js: Test getService() returns mockOrderService when config is 'mock' and apiOrderService when config is 'api'. Test each exported function (getOrderList, createOrder, getOrderDetail, updateOrder, transitionOrderStatus) delegates to the correct service implementation.",
+    "Create __tests__/services/mock-order.test.js: Test getOrderList with keyword filter, status filter, pagination. Test createOrder returns object with generated id. Test getOrderDetail returns fixture item by id, null for unknown. Test updateOrder merges data. Test transitionOrderStatus applies correct status transitions for each action.",
+    "Create __tests__/services/api-order.test.js: Test each function (getOrderList, createOrder, getOrderDetail, updateOrder, transitionOrderStatus) calls request() with correct URL, method, data, and withAuth:true. Mock the request utility.",
+    "Create __tests__/store/index.test.js: Test getState returns copy of state. Test setState merges patch and notifies subscribers. Test resetState resets to initial values and notifies. Test subscribe/unsubscribe pattern - subscriber receives updates after subscribe, stops after unsubscribe.",
+    "Create __tests__/store/actions.test.js: Test bootstrapSession success sets userSession and appReady. Test bootstrapSession failure still sets appReady and throws. Test refreshSession calls ensureUserSession with forceRefresh. Test refreshSessionIfNeeded skips refresh when session is fresh, refreshes when expired or missing. Test logout clears session from storage and store.",
+    "Create __tests__/cloudfunctions/getOpenId.test.js: Mock wx-server-sdk. Test main() returns openid, appid, unionid from WXContext.",
+    "Create __tests__/cloudfunctions/getOrderStats.test.js: Mock wx-server-sdk. Test main() returns expected stats object.",
+    "Run npx jest --coverage and verify services, store, cloudfunctions all at 90%+."
+  ],
+  "acceptance_criteria": [
+    "All tests in __tests__/services/, __tests__/store/, __tests__/cloudfunctions/ pass",
+    "services/user.js, services/modules/order.js, services/mock/order.js, services/api/order.js all show 90%+ coverage",
+    "store/index.js and store/actions.js show 90%+ coverage",
+    "cloudfunctions/getOpenId/index.js and cloudfunctions/getOrderStats/index.js show 90%+ coverage",
+    "Tests verify intent: e.g., bootstrapSession test verifies that appReady is set even on failure (resilience), order module test verifies feature flag controls which implementation is used"
+  ],
+  "verification": [
+    "Run 'npx jest --coverage' - all tests pass with services/store/cloudfunctions at 90%+ line coverage"
+  ],
+  "blocked_reason": null,
+  "findings": "All 8 test files created. 204 total tests passing. Target files all at 90%+ line coverage: user.js 100%, api/order.js 100%, mock/order.js 100% lines/90% branches, modules/order.js 100%, store/index.js 100%, store/actions.js 100%, getOpenId 100%, getOrderStats 100%. Cloud function tests require jest.mock with {virtual:true} since wx-server-sdk is not installed. Global coverage threshold still fails due to untested behaviors/components (FEAT-004/005 scope)."
+}
