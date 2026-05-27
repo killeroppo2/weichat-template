@@ -1,0 +1,70 @@
+<view class="page-shell profile-page">
+  <view class="hero">
+    <text class="hero-title">会话与环境</text>
+    <text class="hero-desc">
+      用这个页面验证路由工具、会话缓存和环境分层是否工作正常。
+    </text>
+  </view>
+
+  <view class="card panel">
+    <text class="section-title">{{projectName}}</text>
+    <view class="meta-row">
+      <text class="meta-label">运行环境</text>
+      <text class="meta-value">{{envLabel}}</text>
+    </view>
+    <view class="meta-row meta-row-last">
+      <text class="meta-label">环境标识</text>
+      <text class="meta-value text-mono">{{envVersion}}</text>
+    </view>
+  </view>
+
+  <view class="card panel">
+    <text class="section-title">会话缓存</text>
+    <text class="section-desc" wx:if="{{routeSource}}">
+      来源页面：{{routeSource}}
+    </text>
+    <text class="section-desc">{{message}}</text>
+
+    <view class="session-box" wx:if="{{session}}">
+      <view class="session-row">
+        <text class="meta-label">OpenID</text>
+        <text class="meta-value text-mono">{{session.openid}}</text>
+      </view>
+      <view class="session-row">
+        <text class="meta-label">AppID</text>
+        <text class="meta-value text-mono">{{session.appid || '-'}}</text>
+      </view>
+      <view class="session-row">
+        <text class="meta-label">UnionID</text>
+        <text class="meta-value text-mono">{{session.unionid || '-'}}</text>
+      </view>
+      <view class="session-row session-row-last">
+        <text class="meta-label">更新时间</text>
+        <text class="meta-value">{{session.fetchedAt}}</text>
+      </view>
+    </view>
+
+    <view class="session-row session-row-last" wx:if="{{storeUserOpenid}}">
+      <text class="meta-label">Store OpenID</text>
+      <text class="meta-value text-mono">{{storeUserOpenid}}</text>
+    </view>
+
+    <app-status
+      loading="{{loading}}"
+      error-message="{{errorMessage}}"
+      empty-message="{{emptyMessage}}"
+    />
+  </view>
+
+  <view class="action-stack">
+    <button class="action-button action-button-primary" bindtap="handleRefreshSession" loading="{{loading}}">
+      刷新会话
+    </button>
+    <button class="action-button action-button-secondary" bindtap="handleClearSession">
+      清除缓存
+    </button>
+    <button class="action-button action-button-ghost" bindtap="handleBack">
+      返回首页
+    </button>
+  </view>
+</view>

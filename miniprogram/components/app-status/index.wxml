@@ -1,0 +1,7 @@
+<view class="status-wrap" wx:if="{{loading || errorMessage || emptyMessage}}">
+  <view class="status-card">
+    <text class="status-text" wx:if="{{loading}}">{{loadingText}}</text>
+    <text class="status-text status-error" wx:elif="{{errorMessage}}">{{errorMessage}}</text>
+    <text class="status-text status-empty" wx:elif="{{emptyMessage}}">{{emptyMessage}}</text>
+  </view>
+</view>

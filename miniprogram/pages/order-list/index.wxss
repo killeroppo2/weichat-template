@@ -1,0 +1,46 @@
+.order-page {
+  padding-bottom: 140rpx;
+  background: #f5efe3;
+}
+
+.filter-wrap {
+  margin-top: 20rpx;
+}
+
+.list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.order-meta {
+  margin-top: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-id {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.order-amount {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.floating-button {
+  position: fixed;
+  left: 32rpx;
+  right: 32rpx;
+  bottom: 36rpx;
+  height: 88rpx;
+  border-radius: 999rpx;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+}

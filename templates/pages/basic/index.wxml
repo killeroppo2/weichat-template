@@ -1,0 +1,6 @@
+<view class="page-shell">
+  <view class="card">
+    <text class="section-title">{{title}}</text>
+    <text class="section-desc">这是 __PAGE_NAME__ 页的基础模板。</text>
+  </view>
+</view>

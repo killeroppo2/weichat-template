@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/dashboard/index",
+    "pages/index/index",
+    "pages/order-list/index",
+    "pages/order-form/index",
+    "pages/order-detail/index",
+    "pages/order-edit/index",
+    "pages/error/index",
+    "pages/network/index",
+    "pages/profile/index",
+    "pages/login/index"
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#64748b",
+    "selectedColor": "#0f766e",
+    "list": [
+      {
+        "pagePath": "pages/dashboard/index",
+        "text": "工作台"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "usingComponents": {
+    "app-status": "/components/app-status/index",
+    "app-search": "/components/app-search/index",
+    "app-empty": "/components/app-empty/index",
+    "app-card": "/components/app-card/index",
+    "app-filter-bar": "/components/app-filter-bar/index",
+    "app-upload": "/components/app-upload/index"
+  },
+  "window": {
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#F5EFE3",
+    "navigationBarBackgroundColor": "#F5EFE3",
+    "navigationBarTitleText": "微信小程序标准模板",
+    "navigationBarTextStyle": "black"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

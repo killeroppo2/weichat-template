@@ -1,0 +1,39 @@
+<view class="page-shell login-page">
+  <view class="login-hero">
+    <text class="login-badge">Auth Starter</text>
+    <text class="login-title">登录页骨架</text>
+    <text class="login-desc">
+      当前模板提供了最小登录流转骨架，默认用云函数返回的会话作为模拟登录结果。
+    </text>
+  </view>
+
+  <view class="card login-panel">
+    <view class="meta-row">
+      <text class="meta-label">项目名称</text>
+      <text class="meta-value">{{projectName}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">登录模式</text>
+      <text class="meta-value">{{authModeLabel}}</text>
+    </view>
+    <view class="meta-row meta-row-last">
+      <text class="meta-label">登录后跳转</text>
+      <text class="meta-value text-mono">{{redirectTarget}}</text>
+    </view>
+
+    <app-status
+      loading="{{loading}}"
+      error-message="{{errorMessage}}"
+      empty-message="{{emptyMessage}}"
+    />
+
+    <button class="login-button" bindtap="handleMockLogin" loading="{{loading}}">
+      生成会话并登录
+    </button>
+
+    <view class="session-card" wx:if="{{session}}">
+      <text class="session-title">最近一次会话</text>
+      <text class="session-value text-mono">{{session.openid}}</text>
+    </view>
+  </view>
+</view>

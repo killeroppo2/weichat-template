@@ -1,0 +1,8 @@
+<view class="card-wrap">
+  <view class="card-head">
+    <text class="card-title">{{title}}</text>
+    <text class="card-extra" wx:if="{{extra}}">{{extra}}</text>
+  </view>
+  <text class="card-desc" wx:if="{{desc}}">{{desc}}</text>
+  <slot />
+</view>

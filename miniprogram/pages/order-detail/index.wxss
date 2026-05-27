@@ -1,0 +1,38 @@
+.detail-page {
+  background: #f5efe3;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 18rpx;
+}
+
+.detail-label {
+  color: #64748b;
+  font-size: 24rpx;
+}
+
+.detail-value {
+  max-width: 420rpx;
+  text-align: right;
+  color: #0f172a;
+  font-size: 26rpx;
+}
+
+.action-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.detail-action {
+  height: 88rpx;
+  border-radius: 999rpx;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+}

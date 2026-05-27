@@ -1,0 +1,11 @@
+<view class="page-shell">
+  <view class="card">
+    <text class="section-title">{{title}}</text>
+    <text class="section-desc">这是表单页模板，适合新增、编辑、提交场景。</text>
+    <app-status
+      loading="{{loading}}"
+      error-message="{{errorMessage}}"
+      empty-message="{{emptyMessage}}"
+    />
+  </view>
+</view>

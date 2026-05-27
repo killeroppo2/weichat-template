@@ -1,0 +1,11 @@
+<scroll-view class="filter-scroll" scroll-x="true" enable-flex="true">
+  <view
+    class="filter-chip {{value === item.value ? 'filter-chip-active' : ''}}"
+    wx:for="{{options}}"
+    wx:key="value"
+    data-value="{{item.value}}"
+    bindtap="handleSelect"
+  >
+    {{item.label}}
+  </view>
+</scroll-view>

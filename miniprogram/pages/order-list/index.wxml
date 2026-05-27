@@ -1,0 +1,50 @@
+<view class="page-shell order-page">
+  <app-search
+    value="{{keyword}}"
+    placeholder="搜索订单号或客户名称"
+    bind:change="handleKeywordChange"
+    bind:search="handleSearch"
+    bind:clear="handleClearSearch"
+  />
+
+  <view class="filter-wrap">
+    <app-filter-bar
+      options="{{filterTabs}}"
+      value="{{activeFilter}}"
+      bind:change="handleFilterTap"
+    />
+  </view>
+
+  <view class="list-wrap">
+    <app-card
+      wx:for="{{list}}"
+      wx:key="id"
+      title="{{item.customerName}}"
+      desc="{{item.createdAt}}"
+      extra="{{item.status}}"
+      data-id="{{item.id}}"
+      bindtap="handleOpenDetail"
+    >
+      <view class="order-meta">
+        <text class="order-id">{{item.id}}</text>
+        <text class="order-amount">¥{{item.amount}}</text>
+      </view>
+    </app-card>
+
+    <app-empty
+      wx:if="{{!loading && !list.length}}"
+      title="暂无订单"
+      desc="{{emptyMessage || '试试切换筛选条件或新建订单'}}"
+      action-text="新建订单"
+      bind:action="handleCreateOrder"
+    />
+  </view>
+
+  <app-status
+    loading="{{loading}}"
+    error-message="{{errorMessage}}"
+    empty-message=""
+  />
+
+  <button class="floating-button" bindtap="handleCreateOrder">新建订单</button>
+</view>

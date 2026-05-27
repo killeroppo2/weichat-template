@@ -1,0 +1,25 @@
+.status-wrap {
+  margin-top: 20rpx;
+}
+
+.status-card {
+  padding: 22rpx 24rpx;
+  border-radius: 20rpx;
+  background: rgba(248, 250, 252, 0.9);
+  border: 1rpx solid rgba(15, 23, 42, 0.06);
+}
+
+.status-text {
+  display: block;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.status-error {
+  color: #b45309;
+}
+
+.status-empty {
+  color: #94a3b8;
+}

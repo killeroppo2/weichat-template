@@ -1,0 +1,85 @@
+<view class="page-shell dashboard-page">
+  <view class="dashboard-hero">
+    <text class="hero-kicker">Console</text>
+    <text class="hero-title">工作台</text>
+    <text class="hero-desc">
+      这里是推荐作为真实项目首页的位置，已经接入了 tabBar、鉴权守卫和会话状态。
+    </text>
+  </view>
+
+  <view class="dashboard-header card">
+    <view class="meta-row">
+      <text class="meta-label">项目名称</text>
+      <text class="meta-value">{{projectName}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">当前环境</text>
+      <text class="meta-value">{{envLabel}}</text>
+    </view>
+    <view class="meta-row meta-row-last">
+      <text class="meta-label">当前会话</text>
+      <text class="meta-value text-mono">{{sessionOpenid || '未登录'}}</text>
+    </view>
+  </view>
+
+  <view class="metric-grid">
+    <view class="metric-card" wx:for="{{cards}}" wx:key="title">
+      <text class="metric-title">{{item.title}}</text>
+      <text class="metric-value">{{item.value}}</text>
+      <text class="metric-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <app-card wx:if="{{stats}}" title="云函数统计" desc="来自 getOrderStats 云函数">
+    <view class="metric-inline">
+      <text class="metric-inline-label">订单总数</text>
+      <text class="metric-inline-value">{{stats.totalOrders}}</text>
+    </view>
+    <view class="metric-inline">
+      <text class="metric-inline-label">待支付</text>
+      <text class="metric-inline-value">{{stats.pendingPayment}}</text>
+    </view>
+    <view class="metric-inline">
+      <text class="metric-inline-label">待发货</text>
+      <text class="metric-inline-value">{{stats.pendingShipment}}</text>
+    </view>
+  </app-card>
+
+  <view class="card action-panel">
+    <view class="panel-head">
+      <text class="section-title">快捷入口</text>
+      <text class="panel-tag">Starter</text>
+    </view>
+
+    <view
+      class="shortcut-item"
+      wx:for="{{shortcuts}}"
+      wx:key="title"
+      data-route="{{item.route}}"
+      bindtap="handleOpenRoute"
+    >
+      <view>
+        <text class="shortcut-title">{{item.title}}</text>
+        <text class="shortcut-desc">{{item.desc}}</text>
+      </view>
+      <text class="shortcut-arrow">></text>
+    </view>
+  </view>
+
+  <view class="card action-panel">
+    <view class="panel-head">
+      <text class="section-title">接口调用检查</text>
+      <text class="panel-tag">API</text>
+    </view>
+
+    <text class="section-desc">{{apiMessage}}</text>
+    <app-status
+      loading="{{loading}}"
+      error-message="{{errorMessage}}"
+      empty-message="{{emptyMessage}}"
+    />
+    <button class="primary-action" bindtap="handleMockApi">
+      触发接口检查
+    </button>
+  </view>
+</view>

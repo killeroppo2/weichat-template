@@ -1,0 +1,97 @@
+.login-page {
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(201, 107, 44, 0.14), transparent 26%),
+    linear-gradient(180deg, #f7f3ec 0%, #efe8dc 100%);
+}
+
+.login-hero {
+  padding: 12rpx 8rpx 28rpx;
+}
+
+.login-badge {
+  display: inline-flex;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(15, 118, 110, 0.12);
+  color: #0f766e;
+  font-size: 22rpx;
+}
+
+.login-title {
+  display: block;
+  margin-top: 22rpx;
+  font-size: 58rpx;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #111827;
+}
+
+.login-desc {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #4b5563;
+}
+
+.login-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid rgba(15, 23, 42, 0.08);
+}
+
+.meta-row-last {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.meta-label {
+  color: #6b7280;
+}
+
+.meta-value {
+  max-width: 430rpx;
+  text-align: right;
+  color: #111827;
+}
+
+.login-button {
+  height: 88rpx;
+  border-radius: 999rpx;
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.session-card {
+  padding: 24rpx;
+  border-radius: 22rpx;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.session-title {
+  display: block;
+  font-size: 24rpx;
+  color: #6b7280;
+}
+
+.session-value {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #111827;
+  line-height: 1.7;
+}

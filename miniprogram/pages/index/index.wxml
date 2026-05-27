@@ -1,0 +1,116 @@
+<view class="page-shell page">
+  <view class="hero">
+    <text class="hero-badge">Template Entry</text>
+    <text class="hero-title">{{projectName}}</text>
+    <text class="hero-desc">{{projectDescription}}</text>
+  </view>
+
+  <view class="card panel">
+    <view class="panel-head">
+      <text class="section-title">运行状态</text>
+      <text class="status-chip {{cloudAvailable ? 'status-chip-ok' : 'status-chip-warn'}}">
+        {{cloudAvailable ? '云开发可用' : '云开发不可用'}}
+      </text>
+    </view>
+
+    <view class="meta-row">
+      <text class="meta-label">运行环境</text>
+      <text class="meta-value">{{envLabel}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">环境标识</text>
+      <text class="meta-value text-mono">{{envVersion}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">登录模式</text>
+      <text class="meta-value">{{authModeLabel}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">基础库版本</text>
+      <text class="meta-value">{{sdkVersion}}</text>
+    </view>
+    <view class="meta-row">
+      <text class="meta-label">环境 ID</text>
+      <text class="meta-value text-mono">{{envId}}</text>
+    </view>
+    <view class="meta-row meta-row-last">
+      <text class="meta-label">显式配置</text>
+      <text class="meta-value">{{cloudConfigured ? '已配置' : '未配置'}}</text>
+    </view>
+
+    <text class="section-desc" wx:if="{{cloudMessage}}">
+      {{cloudMessage}}
+    </text>
+
+    <view class="meta-row meta-row-last" wx:if="{{storeUserOpenid}}">
+      <text class="meta-label">Store 会话</text>
+      <text class="meta-value text-mono">{{storeUserOpenid}}</text>
+    </view>
+  </view>
+
+  <view class="card panel">
+    <view class="panel-head">
+      <text class="section-title">云函数联通示例</text>
+      <text class="panel-tag">{{cloudFunctionName}}</text>
+    </view>
+
+    <view class="result-box">
+      <text class="result-label">当前用户 OpenID</text>
+      <text class="result-value text-mono" wx:if="{{openid}}">{{openid}}</text>
+      <text class="result-placeholder" wx:elif="{{loading}}">加载中...</text>
+      <text class="result-placeholder" wx:else>云函数部署后将在这里展示结果</text>
+    </view>
+
+    <text class="source-text" wx:if="{{sessionSource}}">
+      当前结果来源：{{sessionSource === 'cache' ? '本地缓存' : '云函数实时获取'}}
+    </text>
+
+    <app-status
+      loading="{{loading}}"
+      error-message="{{errorMessage}}"
+      empty-message="{{emptyMessage}}"
+    />
+
+    <view class="action-row">
+      <button class="action-button action-button-primary" bindtap="handleRefresh">
+        刷新结果
+      </button>
+      <button class="action-button action-button-secondary" bindtap="handleCopyOpenId">
+        复制 OpenID
+      </button>
+    </view>
+    <view class="action-row action-row-secondary">
+      <button class="action-button action-button-secondary" bindtap="handleForceRefresh">
+        强制走云函数
+      </button>
+      <button class="action-button action-button-ghost" bindtap="handleOpenProfile">
+        打开我的页
+      </button>
+    </view>
+    <view class="action-row action-row-secondary">
+      <button class="action-button action-button-ghost" bindtap="handleOpenLogin">
+        打开登录页
+      </button>
+    </view>
+  </view>
+
+  <view class="card panel">
+    <text class="section-title">初始化建议</text>
+    <view class="step-list">
+      <view class="step-item" wx:for="{{quickStartSteps}}" wx:key="*this">
+        <text class="step-index">{{index + 1}}</text>
+        <text class="step-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card panel">
+    <text class="section-title">模板已内置</text>
+    <view class="tag-list">
+      <text class="tag-item" wx:for="{{templateHighlights}}" wx:key="*this">{{item}}</text>
+    </view>
+    <text class="section-desc">
+      你可以直接把首页替换成业务入口页，保留 config 和 utils 目录作为后续项目的基础设施。
+    </text>
+  </view>
+</view>

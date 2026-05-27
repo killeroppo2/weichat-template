@@ -1,0 +1,11 @@
+<view class="tab-bar">
+  <view
+    class="tab-item {{selected === item.pagePath ? 'tab-item-active' : ''}}"
+    wx:for="{{tabs}}"
+    wx:key="key"
+    data-path="{{item.pagePath}}"
+    bindtap="onTabChange"
+  >
+    <text class="tab-label">{{item.text}}</text>
+  </view>
+</view>

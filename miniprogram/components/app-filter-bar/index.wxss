@@ -1,0 +1,21 @@
+.filter-scroll {
+  white-space: nowrap;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 26rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.92);
+  color: #475569;
+  font-size: 24rpx;
+}
+
+.filter-chip-active {
+  background: #0f766e;
+  color: #ffffff;
+}

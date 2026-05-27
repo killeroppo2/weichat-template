@@ -1,0 +1,5 @@
+<view class="empty-wrap">
+  <text class="empty-title">{{title}}</text>
+  <text class="empty-desc">{{desc}}</text>
+  <button class="empty-action" wx:if="{{actionText}}" bindtap="handleAction">{{actionText}}</button>
+</view>

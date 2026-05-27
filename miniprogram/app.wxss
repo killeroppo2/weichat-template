@@ -1,0 +1,68 @@
+page {
+  --color-bg: #f5efe3;
+  --color-surface: rgba(255, 255, 255, 0.92);
+  --color-primary: #0f766e;
+  --color-accent: #c96b2c;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-line: rgba(15, 23, 42, 0.08);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei',
+    sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+view,
+text,
+button {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+  background: transparent;
+}
+
+button::after {
+  border: none;
+}
+
+.page-shell {
+  min-height: 100vh;
+  padding: 32rpx;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1rpx solid rgba(255, 255, 255, 0.65);
+  border-radius: 28rpx;
+  padding: 32rpx;
+  box-shadow: 0 20rpx 60rpx rgba(15, 23, 42, 0.08);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.section-desc {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.text-mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  word-break: break-all;
+}

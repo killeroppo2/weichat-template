@@ -1,0 +1,10 @@
+{
+  "name": "wechat-miniprogram-starter-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable WeChat miniprogram starter template with CloudBase-ready structure.",
+  "scripts": {
+    "new:page": "node scripts/new-page.js",
+    "new:module": "node scripts/new-module.js"
+  }
+}

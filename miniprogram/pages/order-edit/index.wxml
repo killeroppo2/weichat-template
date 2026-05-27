@@ -1,0 +1,60 @@
+<view class="page-shell form-page">
+  <app-card title="编辑订单" desc="订单编辑与上传流程">
+    <view class="field-block">
+      <text class="field-label">客户名称</text>
+      <input
+        class="field-input"
+        value="{{form.customerName}}"
+        data-field="customerName"
+        placeholder="请输入客户名称"
+        bindinput="handleInput"
+      />
+    </view>
+
+    <view class="field-block">
+      <text class="field-label">订单金额</text>
+      <input
+        class="field-input"
+        value="{{form.amount}}"
+        data-field="amount"
+        placeholder="请输入金额"
+        type="digit"
+        bindinput="handleInput"
+      />
+    </view>
+
+    <view class="field-block">
+      <text class="field-label">订单状态</text>
+      <input
+        class="field-input"
+        value="{{form.status}}"
+        data-field="status"
+        placeholder="请输入订单状态"
+        bindinput="handleInput"
+      />
+    </view>
+
+    <view class="field-block">
+      <text class="field-label">备注</text>
+      <input
+        class="field-input"
+        value="{{form.remark}}"
+        data-field="remark"
+        placeholder="请输入备注"
+        bindinput="handleInput"
+      />
+    </view>
+
+    <app-upload files="{{form.attachments}}" bind:change="handleUploadChange" />
+  </app-card>
+
+  <app-status
+    loading="{{loading}}"
+    error-message="{{errorMessage}}"
+    empty-message="{{emptyMessage}}"
+  />
+
+  <button class="submit-button" bindtap="handleSubmit" loading="{{submitting}}">
+    保存修改
+  </button>
+</view>

@@ -1,0 +1,40 @@
+<view class="page-shell detail-page">
+  <app-card
+    wx:if="{{order}}"
+    title="{{order.customerName}}"
+    desc="{{order.createdAt}}"
+    extra="{{order.status}}"
+  >
+    <view class="detail-row">
+      <text class="detail-label">订单号</text>
+      <text class="detail-value text-mono">{{order.id}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">金额</text>
+      <text class="detail-value">¥{{order.amount}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">备注</text>
+      <text class="detail-value">{{order.remark || '-'}}</text>
+    </view>
+  </app-card>
+
+  <app-empty wx:if="{{!loading && !order}}" title="暂无详情" desc="{{emptyMessage}}" />
+  <app-status
+    loading="{{loading}}"
+    error-message="{{errorMessage}}"
+    empty-message=""
+  />
+
+  <view class="action-group" wx:if="{{order && actionButtons.length}}">
+    <button
+      class="detail-action"
+      wx:for="{{actionButtons}}"
+      wx:key="key"
+      data-action="{{item.key}}"
+      bindtap="handleAction"
+    >
+      {{item.label}}
+    </button>
+  </view>
+</view>

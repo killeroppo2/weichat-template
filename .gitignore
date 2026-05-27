@@ -1,0 +1,9 @@
+node_modules/
+miniprogram_npm/
+cloudfunctions/**/node_modules/
+.DS_Store
+.idea/
+.vscode/
+.codex/
+project.private.config.json
+dist/

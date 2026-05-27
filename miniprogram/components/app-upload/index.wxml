@@ -1,0 +1,8 @@
+<view class="upload-wrap">
+  <view class="upload-list" wx:if="{{files.length}}">
+    <view class="upload-item" wx:for="{{files}}" wx:key="url">
+      <text class="upload-name">{{item.name || item.url}}</text>
+    </view>
+  </view>
+  <button class="upload-button" bindtap="handleChoose">选择图片</button>
+</view>

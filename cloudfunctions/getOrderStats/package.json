@@ -1,0 +1,11 @@
+{
+  "name": "getOrderStats",
+  "version": "1.0.0",
+  "description": "返回订单统计数据的云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  },
+  "private": true,
+  "license": "MIT"
+}

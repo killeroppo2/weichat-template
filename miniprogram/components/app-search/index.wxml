@@ -1,0 +1,11 @@
+<view class="search-wrap">
+  <input
+    class="search-input"
+    placeholder="{{placeholder}}"
+    value="{{value}}"
+    confirm-type="search"
+    bindinput="handleInput"
+    bindconfirm="handleConfirm"
+  />
+  <text class="search-clear" wx:if="{{value}}" bindtap="handleClear">清空</text>
+</view>
