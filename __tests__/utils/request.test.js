@@ -197,6 +197,20 @@ describe('utils/request', () => {
       );
     });
 
+    it('generates correct redirect URL with encoded current route on 401', async () => {
+      const currentRoute = 'pages/orders/detail';
+      getCurrentPages.mockReturnValue([{ route: currentRoute }]);
+      wx.request.mockImplementation((opts) => {
+        opts.success({ statusCode: 401, data: { code: 401 } });
+      });
+
+      await expect(request({ url: '/api/secure' })).rejects.toBeDefined();
+      const expectedUrl = `/pages/login/index?redirect=${encodeURIComponent('/' + currentRoute)}`;
+      expect(wx.navigateTo).toHaveBeenCalledWith(
+        expect.objectContaining({ url: expectedUrl })
+      );
+    });
+
     it('passes withAuth header to buildHeaders', async () => {
       getCachedUserSession.mockReturnValue({ openid: 'tok123' });
       wx.request.mockImplementation((opts) => {

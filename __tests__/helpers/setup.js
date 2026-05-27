@@ -1,7 +1,9 @@
 // Global wx mock object for WeChat mini-program test environment
 global.wx = {
   // Storage
-  getStorageSync: jest.fn().mockReturnValue(''),
+  // WeChat's getStorageSync returns undefined for non-existent keys.
+  // Using undefined here matches production behavior more closely.
+  getStorageSync: jest.fn().mockReturnValue(undefined),
   setStorageSync: jest.fn(),
   removeStorageSync: jest.fn(),
   clearStorageSync: jest.fn(),
@@ -44,6 +46,10 @@ global.wx = {
   }),
 
   // Network
+  // Note: WeChat's wx.request invokes callbacks asynchronously. This mock calls
+  // success synchronously for simplicity. Individual test files that need async
+  // timing (e.g., loading-state transitions) should override this with a
+  // process.nextTick-based implementation.
   request: jest.fn().mockImplementation(function (opts) {
     if (opts && opts.success) {
       opts.success({ statusCode: 200, data: { code: 0, data: {} } });

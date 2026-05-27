@@ -5,7 +5,8 @@
 function createWxMock() {
   return {
     // Storage
-    getStorageSync: jest.fn().mockReturnValue(''),
+    // WeChat's getStorageSync returns undefined for non-existent keys.
+    getStorageSync: jest.fn().mockReturnValue(undefined),
     setStorageSync: jest.fn(),
     removeStorageSync: jest.fn(),
     clearStorageSync: jest.fn(),

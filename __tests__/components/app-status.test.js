@@ -1,3 +1,6 @@
+// This component is purely declarative (no methods, no event handlers).
+// These tests intentionally verify only the property schema, which documents
+// the component's public API contract. There is no behavioral logic to test.
 describe('components/app-status', () => {
   let appStatus;
 

@@ -118,5 +118,29 @@ describe('store/index', () => {
       expect(listener1).toHaveBeenCalledTimes(1);
       expect(listener2).toHaveBeenCalledTimes(1);
     });
+
+    it('when a subscriber throws, subsequent subscribers are NOT notified (no fault isolation)', () => {
+      // Documents current behavior: the store uses listeners.forEach without
+      // try/catch, so a throwing subscriber breaks notification for all
+      // subsequent subscribers in that cycle. This test serves as a regression
+      // test if fault isolation is ever added.
+      const listener1 = jest.fn();
+      const throwingListener = jest.fn().mockImplementation(() => {
+        throw new Error('subscriber error');
+      });
+      const listener3 = jest.fn();
+
+      store.subscribe(listener1);
+      store.subscribe(throwingListener);
+      store.subscribe(listener3);
+
+      expect(() => {
+        store.setState({ appReady: true });
+      }).toThrow('subscriber error');
+
+      expect(listener1).toHaveBeenCalledTimes(1);
+      expect(throwingListener).toHaveBeenCalledTimes(1);
+      expect(listener3).not.toHaveBeenCalled();
+    });
   });
 });

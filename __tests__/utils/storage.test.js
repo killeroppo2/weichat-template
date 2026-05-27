@@ -3,7 +3,7 @@ const { setStorage, getStorage, removeStorage, clearStorage } = require('../../m
 describe('miniprogram/utils/storage', function () {
   beforeEach(function () {
     wx.setStorageSync.mockClear();
-    wx.getStorageSync.mockClear().mockReturnValue('');
+    wx.getStorageSync.mockClear().mockReturnValue(undefined);
     wx.removeStorageSync.mockClear();
     wx.clearStorageSync.mockClear();
   });
@@ -12,6 +12,15 @@ describe('miniprogram/utils/storage', function () {
     it('should call wx.setStorageSync with correct key and value', function () {
       setStorage('token', 'abc123');
       expect(wx.setStorageSync).toHaveBeenCalledWith('token', 'abc123');
+    });
+
+    it('should throw through to caller when wx.setStorageSync throws', function () {
+      wx.setStorageSync.mockImplementation(function () {
+        throw new Error('storage quota exceeded');
+      });
+      expect(function () {
+        setStorage('key', 'value');
+      }).toThrow('storage quota exceeded');
     });
   });
 
@@ -23,9 +32,21 @@ describe('miniprogram/utils/storage', function () {
       expect(result).toBe('stored-value');
     });
 
-    it('should return defaultValue when wx.getStorageSync returns empty string', function () {
-      wx.getStorageSync.mockReturnValue('');
+    it('should return undefined when wx.getStorageSync returns undefined (key not found)', function () {
+      // Note: WeChat returns undefined for non-existent keys, but the production
+      // getStorage only checks for empty string (value === ''). This means
+      // undefined values pass through without triggering the defaultValue fallback.
+      // This documents current production behavior.
+      wx.getStorageSync.mockReturnValue(undefined);
       const result = getStorage('missingKey', 'fallback');
+      expect(result).toBeUndefined();
+    });
+
+    it('should return defaultValue when wx.getStorageSync returns empty string', function () {
+      // The production code explicitly treats empty string as "no value"
+      // via the check: value === '' ? defaultValue : value
+      wx.getStorageSync.mockReturnValue('');
+      const result = getStorage('emptyKey', 'fallback');
       expect(result).toBe('fallback');
     });
 
@@ -48,6 +69,15 @@ describe('miniprogram/utils/storage', function () {
     it('should call wx.removeStorageSync with correct key', function () {
       removeStorage('token');
       expect(wx.removeStorageSync).toHaveBeenCalledWith('token');
+    });
+
+    it('should throw through to caller when wx.removeStorageSync throws', function () {
+      wx.removeStorageSync.mockImplementation(function () {
+        throw new Error('storage not found');
+      });
+      expect(function () {
+        removeStorage('key');
+      }).toThrow('storage not found');
     });
   });
 
