@@ -5,6 +5,32 @@
   "description": "Reusable WeChat miniprogram starter template with CloudBase-ready structure.",
   "scripts": {
     "new:page": "node scripts/new-page.js",
-    "new:module": "node scripts/new-module.js"
+    "new:module": "node scripts/new-module.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testMatch": ["**/__tests__/**/*.test.js"],
+    "collectCoverageFrom": [
+      "miniprogram/**/*.js",
+      "cloudfunctions/**/*.js",
+      "!miniprogram/pages/**",
+      "!miniprogram/custom-tab-bar/**",
+      "!miniprogram/app.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 90,
+        "branches": 80,
+        "functions": 90,
+        "statements": 90
+      }
+    },
+    "setupFiles": ["./__tests__/helpers/setup.js"],
+    "testEnvironment": "node",
+    "moduleDirectories": ["node_modules"]
   }
 }
