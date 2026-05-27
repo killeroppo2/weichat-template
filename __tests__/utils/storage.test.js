@@ -32,22 +32,34 @@ describe('miniprogram/utils/storage', function () {
       expect(result).toBe('stored-value');
     });
 
-    it('should return undefined when wx.getStorageSync returns undefined (key not found)', function () {
-      // Note: WeChat returns undefined for non-existent keys, but the production
-      // getStorage only checks for empty string (value === ''). This means
-      // undefined values pass through without triggering the defaultValue fallback.
-      // This documents current production behavior.
+    it('should return defaultValue when wx.getStorageSync returns undefined (key not found)', function () {
       wx.getStorageSync.mockReturnValue(undefined);
       const result = getStorage('missingKey', 'fallback');
-      expect(result).toBeUndefined();
+      expect(result).toBe('fallback');
+    });
+
+    it('should return defaultValue when wx.getStorageSync returns null', function () {
+      wx.getStorageSync.mockReturnValue(null);
+      const result = getStorage('nullKey', 'fallback');
+      expect(result).toBe('fallback');
     });
 
     it('should return defaultValue when wx.getStorageSync returns empty string', function () {
-      // The production code explicitly treats empty string as "no value"
-      // via the check: value === '' ? defaultValue : value
       wx.getStorageSync.mockReturnValue('');
       const result = getStorage('emptyKey', 'fallback');
       expect(result).toBe('fallback');
+    });
+
+    it('should return 0 when wx.getStorageSync returns 0 (falsy but valid)', function () {
+      wx.getStorageSync.mockReturnValue(0);
+      const result = getStorage('zeroKey', 'fallback');
+      expect(result).toBe(0);
+    });
+
+    it('should return false when wx.getStorageSync returns false (falsy but valid)', function () {
+      wx.getStorageSync.mockReturnValue(false);
+      const result = getStorage('falseKey', 'fallback');
+      expect(result).toBe(false);
     });
 
     it('should return null as default defaultValue when wx.getStorageSync returns empty string', function () {

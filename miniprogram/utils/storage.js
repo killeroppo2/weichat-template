@@ -5,7 +5,7 @@ function setStorage(key, value) {
 function getStorage(key, defaultValue = null) {
   try {
     const value = wx.getStorageSync(key)
-    return value === '' ? defaultValue : value
+    return (value === '' || value === undefined || value === null) ? defaultValue : value
   } catch (error) {
     return defaultValue
   }
