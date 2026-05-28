@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Phase 2 - Developer Experience (Rounds 6-10): Add linting/formatting/CI pipeline, enhance scaffolding scripts, add JSDoc type annotations, add plugin/extension system, and add feature flag system with environment-aware config.",
+  "status": "pending",
+  "steps": [
+    "Step 1 (Round 6 - CI/CD + Linting): Add .eslintrc.js with rules matching existing code style. Add .prettierrc matching existing formatting. Add lint and format scripts to package.json. Add .github/workflows/ci.yml with lint + test jobs. Add .husky/ pre-commit hook running lint-staged. Add lint-staged config to package.json. Install eslint, prettier, husky, lint-staged as devDependencies.",
+    "Step 2 (Round 7 - Enhanced Scaffolding): Create scripts/new-component.js to generate component scaffolds (index.js, index.json, index.wxml, index.wxss) in miniprogram/components/. Create templates/components/ with a default component template. Create scripts/new-service.js that generates a full service module with mock + api + barrel export update. Update scripts/new-module.js to also generate a corresponding test file in __tests__/services/modules/.",
+    "Step 3 (Round 8 - JSDoc Type Annotations): Add JSDoc @typedef for common types: RequestOptions, ApiResponse, StoreState, RouterGuard, InterceptorHook, UserSession, OrderItem. Add JSDoc @param and @returns annotations to all public functions in utils/, services/, store/. Create miniprogram/types.js as a central JSDoc type definitions file that other modules reference via @see or @import.",
+    "Step 4 (Round 9 - Plugin/Extension System): Create miniprogram/core/plugin.js with a plugin registration system. Plugins can hook into: app lifecycle, request pipeline, store mutations, router navigation, error handling. Each plugin exports { name, install(app, options) }. Create miniprogram/core/app-context.js that holds the plugin registry and provides getPlugin(name) lookup. Create an example plugin miniprogram/plugins/logger-plugin.js.",
+    "Step 5 (Round 10 - Feature Flags + Environment Config): Enhance miniprogram/config/index.js with a proper feature flag system. Create miniprogram/config/feature-flags.js with isEnabled(flag), getAllFlags(), setOverride(flag, value) for development. Support flag defaults, per-environment overrides, and runtime overrides. Add A/B testing support with simple bucketing (hash userId to group). Add environment detection utilities beyond wx API."
+  ],
+  "acceptance_criteria": [
+    ".eslintrc.js exists and npm run lint passes without errors on all source files",
+    ".github/workflows/ci.yml runs lint and test on push/PR",
+    "scripts/new-component.js generates a component scaffold with 4 files",
+    "miniprogram/types.js contains JSDoc typedefs for at least 8 core types",
+    "Plugin system allows registering plugins that hook into request/store/router",
+    "Feature flags support per-environment overrides and runtime toggles",
+    "A/B testing utility can bucket users into groups deterministically",
+    "All existing 361 tests continue to pass",
+    "New tests cover plugin system, feature flags, and scaffolding scripts"
+  ],
+  "verification": [
+    "npx jest --passWithNoTests (all tests pass)",
+    "npx jest --coverage (90%+ maintained)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

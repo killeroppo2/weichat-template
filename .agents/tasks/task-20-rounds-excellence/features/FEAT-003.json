@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Phase 3 - Production Readiness (Rounds 11-15): Add schema-based data validation, offline queue with retry, image utilities, typed event bus, and design token/theme system.",
+  "status": "pending",
+  "steps": [
+    "Step 1 (Round 11 - Data Validation Library): Create miniprogram/utils/validator.js with a schema-based validation system. Support rules: required, minLength, maxLength, pattern (regex), custom validator function, type check (string/number/boolean/array/object). Return structured errors { field, rule, message }. Create miniprogram/utils/schemas.js with example schemas (orderFormSchema, loginFormSchema). Refactor behaviors/form-page.js to optionally use the new validator if a schema is provided.",
+    "Step 2 (Round 12 - Offline Queue + Smart Retry): Create miniprogram/utils/offline-queue.js with: request queueing when network unavailable, automatic flush when network returns, persistence of queue to wx storage for crash recovery. Create miniprogram/utils/network-monitor.js that wraps wx.onNetworkStatusChange and provides isOnline()/onStatusChange(). Enhance retry.js to support: exponential backoff with jitter, max retries, retry conditions (only retry on network error or 5xx, not 4xx). Add circuit breaker pattern for repeated failures.",
+    "Step 3 (Round 13 - Image Utilities): Create miniprogram/utils/image.js with: chooseAndCompress (wraps wx.chooseMedia + wx.compressImage with quality options), createThumbnailPath (naming convention for thumbnails), imageLazyLoad behavior for components (intersection observer pattern), image cache key generation, batch upload support with progress tracking. Create miniprogram/behaviors/lazy-image.js as a reusable behavior for image lazy loading.",
+    "Step 4 (Round 14 - Typed Event Bus): Create miniprogram/utils/event-bus.js with: typed event registration, once/on/off/emit pattern, wildcard listeners, event history for late subscribers, memory leak detection (warn if >10 listeners on one event). Add lifecycle hooks integration (auto-cleanup on page unload). Create miniprogram/constants/events.js defining all known event names as constants.",
+    "Step 5 (Round 15 - Design Token System): Create miniprogram/styles/tokens.wxss with CSS custom properties for: colors (primary, secondary, success, warning, error, neutral scale), spacing (4px grid), typography (font sizes, line heights, font weights), border-radius, shadows, transitions. Create miniprogram/config/theme.js with runtime theme switching support (light/dark). Create miniprogram/styles/dark.wxss with dark mode overrides. Add theme detection based on wx.getSystemInfoSync().theme."
+  ],
+  "acceptance_criteria": [
+    "validator.js validates a schema and returns structured error array",
+    "offline-queue.js queues requests when offline and flushes on reconnect",
+    "network-monitor.js exposes isOnline() and fires callbacks on status change",
+    "Circuit breaker opens after configurable consecutive failures and auto-resets",
+    "image.js provides chooseAndCompress that chains wx.chooseMedia + compress",
+    "event-bus.js supports on/once/off/emit with wildcard and auto-cleanup",
+    "Design tokens in tokens.wxss cover color, spacing, typography, radius, shadow",
+    "Theme system can switch between light and dark at runtime",
+    "All existing tests continue to pass",
+    "New tests cover validator, offline-queue, network-monitor, image utils, event-bus, theme"
+  ],
+  "verification": [
+    "npx jest --passWithNoTests (all tests pass)",
+    "npx jest --coverage (90%+ maintained)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

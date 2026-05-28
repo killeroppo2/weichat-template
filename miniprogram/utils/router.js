@@ -1,3 +1,7 @@
+const { createGuardChain } = require('./router-guard')
+
+const guardChain = createGuardChain()
+
 function toQueryString(params = {}) {
   return Object.keys(params)
     .filter((key) => params[key] !== undefined && params[key] !== null && params[key] !== '')
@@ -8,6 +12,32 @@ function toQueryString(params = {}) {
 function buildUrl(path, params = {}) {
   const queryString = toQueryString(params)
   return queryString ? `${path}?${queryString}` : path
+}
+
+function getCurrentRoute() {
+  const pages = getCurrentPages()
+  if (pages.length > 0) {
+    return '/' + pages[pages.length - 1].route
+  }
+  return ''
+}
+
+function routeWithGuards(method, path, params) {
+  const from = getCurrentRoute()
+  const to = path
+  const guardResult = guardChain.runBeforeGuards(to, from)
+
+  if (!guardResult.allowed) {
+    if (guardResult.redirect) {
+      return route(method, guardResult.redirect, {})
+    }
+    return Promise.reject({ errMsg: 'navigation cancelled by guard' })
+  }
+
+  return route(method, path, params).then(function (result) {
+    guardChain.runAfterHooks(to, from)
+    return result
+  })
 }
 
 function route(method, path, params = {}) {
@@ -21,15 +51,15 @@ function route(method, path, params = {}) {
 }
 
 function navigateTo(path, params = {}) {
-  return route('navigateTo', path, params)
+  return routeWithGuards('navigateTo', path, params)
 }
 
 function redirectTo(path, params = {}) {
-  return route('redirectTo', path, params)
+  return routeWithGuards('redirectTo', path, params)
 }
 
 function reLaunch(path, params = {}) {
-  return route('reLaunch', path, params)
+  return routeWithGuards('reLaunch', path, params)
 }
 
 function switchTab(path) {
@@ -72,5 +102,6 @@ module.exports = {
   redirectTo,
   reLaunch,
   switchTab,
-  navigateBack
+  navigateBack,
+  guardChain
 }

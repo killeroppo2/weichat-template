@@ -17,6 +17,10 @@ describe('services/index (barrel export)', () => {
     expect(services.exampleService).toBeDefined();
   });
 
+  it('exports orderService', () => {
+    expect(services.orderService).toBeDefined();
+  });
+
   it('userService has expected functions', () => {
     expect(typeof services.userService.fetchUserSession).toBe('function');
     expect(typeof services.userService.ensureUserSession).toBe('function');
@@ -27,5 +31,13 @@ describe('services/index (barrel export)', () => {
 
   it('exampleService has getExampleList', () => {
     expect(typeof services.exampleService.getExampleList).toBe('function');
+  });
+
+  it('orderService has expected functions', () => {
+    expect(typeof services.orderService.getOrderList).toBe('function');
+    expect(typeof services.orderService.createOrder).toBe('function');
+    expect(typeof services.orderService.getOrderDetail).toBe('function');
+    expect(typeof services.orderService.updateOrder).toBe('function');
+    expect(typeof services.orderService.transitionOrderStatus).toBe('function');
   });
 });

@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-001",
+  "type": "refactor",
+  "description": "Phase 1 - Foundation Strengthening (Rounds 1-5): Fix circular dependency risks, add request interceptor chain with retry/timeout, enhance store with middleware/computed/persistence, add centralized router guards, and add global error boundary + performance monitoring.",
+  "status": "in_progress",
+  "steps": [
+    "Step 1 (Round 1 - Architecture Cleanup): Fix services/index.js to export orderService from modules/order. Refactor config/index.js to remove the confusing dual pattern of calling getRuntimeConfig() at module load AND exporting it - use a lazy-init singleton instead. Break the circular dependency risk where request.js imports from services/user.js (extract getCachedUserSession to a standalone token-store utility so request.js doesn't depend on services layer).",
+    "Step 2 (Round 2 - Request Interceptor Chain): Create miniprogram/utils/interceptor.js with a composable interceptor chain pattern. Add request interceptors (beforeRequest hooks) and response interceptors (afterResponse hooks). Add retry mechanism with configurable attempts and exponential backoff in miniprogram/utils/retry.js. Add timeout wrapper. Refactor request.js to use the interceptor chain internally. Add a default auth interceptor that injects tokens (replacing the inline buildHeaders logic).",
+    "Step 3 (Round 3 - Enhanced Store): Create miniprogram/store/middleware.js with middleware pipeline support (logger, persistence, devtools). Add computed properties support to store via miniprogram/store/computed.js. Add persistence middleware that auto-syncs selected state keys to wx storage. Add a simple devtools hook (state history, time-travel via array). Keep backward compatibility - existing getState/setState/subscribe API must still work.",
+    "Step 4 (Round 4 - Router Guards/Middleware): Create miniprogram/utils/router-guard.js with a centralized guard chain. Support beforeEach guards (auth check, permission check, logging). Support afterEach hooks (analytics, performance). Refactor router.js to integrate guard chain. Make auth-guard.js behavior delegate to the centralized guard system rather than implementing its own check.",
+    "Step 5 (Round 5 - Error Boundary + Performance Monitoring): Create miniprogram/utils/error-boundary.js with global error catching (onError, onUnhandledRejection patterns for app.js). Create miniprogram/utils/perf.js with page load timing, function execution timing, and memory-like tracking utilities. Add error reporting queue that batches errors for later upload. Add performance marks/measures pattern."
+  ],
+  "acceptance_criteria": [
+    "services/index.js exports orderService alongside userService and exampleService",
+    "request.js no longer directly imports from services/user.js - uses a token-store utility instead",
+    "Interceptor chain allows adding beforeRequest and afterResponse hooks via a register API",
+    "retry.js exports a retry(fn, options) that retries with exponential backoff",
+    "Store middleware can be added via store.use(middleware) and fires on every setState",
+    "Store persistence middleware auto-saves specified keys to wx storage on state change",
+    "Router guard chain runs all registered beforeEach guards before navigation proceeds",
+    "error-boundary.js exports createErrorBoundary() that catches and queues errors",
+    "perf.js exports timing utilities: startMark/endMark/measure",
+    "All existing 361 tests continue to pass",
+    "New tests cover all new modules with 90%+ coverage"
+  ],
+  "verification": [
+    "npx jest --passWithNoTests (all tests pass including new ones)",
+    "npx jest --coverage (90%+ maintained)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

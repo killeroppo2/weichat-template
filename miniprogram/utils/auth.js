@@ -1,9 +1,9 @@
 const { ROUTES } = require('../constants/routes')
-const { getCachedUserSession } = require('../services/user')
+const { getCachedSession } = require('./token-store')
 const { navigateTo, reLaunch } = require('./router')
 
 function hasValidSession() {
-  const session = getCachedUserSession()
+  const session = getCachedSession()
   return !!(session && session.openid)
 }
 

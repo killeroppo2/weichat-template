@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Phase 4 - Excellence Polish (Rounds 16-20): Add security utilities, enhanced analytics/tracking, WebSocket utility, integration tests for full user flows, and final Steve Jobs review with README/CHANGELOG rewrite.",
+  "status": "pending",
+  "steps": [
+    "Step 1 (Round 16 - Security Utilities): Create miniprogram/utils/security.js with: XSS sanitization (escape HTML entities for user-generated content), simple data masking (mask phone/email/idcard for display), input sanitization (strip dangerous patterns), URL validation (prevent javascript: protocol injection), rate limiting utility for sensitive operations (login attempts). Create miniprogram/constants/security.js with security-related constants.",
+    "Step 2 (Round 17 - Enhanced Analytics/Tracking): Enhance miniprogram/utils/track.js with: page view tracking with duration, funnel tracking (define steps, track progress, report dropout), custom dimensions/metrics, timing tracking (network, render, interaction), batch event queue with periodic flush, user property management. Create miniprogram/utils/analytics.js as a higher-level analytics facade. Add page lifecycle auto-tracking behavior miniprogram/behaviors/track-page.js.",
+    "Step 3 (Round 18 - WebSocket Utility): Create miniprogram/utils/websocket.js with: connection management (connect/disconnect/reconnect), automatic reconnect with exponential backoff, heartbeat/ping-pong to detect dead connections, message queue for offline messages, typed message handlers (on(type, handler)), connection state machine (connecting/connected/disconnecting/disconnected/reconnecting). Create miniprogram/constants/ws.js with WebSocket event types and states.",
+    "Step 4 (Round 19 - Integration Tests): Create __tests__/integration/ directory. Add login-flow.test.js testing: user opens app -> session check -> redirect to login -> login success -> redirect back -> session cached. Add order-crud.test.js testing: list orders -> create order -> view detail -> edit order -> status transition. Add offline-retry.test.js testing: go offline -> queue request -> come online -> auto-flush. These tests exercise multiple modules working together.",
+    "Step 5 (Round 20 - Steve Jobs Final Review): Rewrite README.md to be world-class documentation - clear, beautiful, comprehensive. Every section must answer 'why' not just 'what'. Add architecture diagram in ASCII. Update CHANGELOG.md with all changes made. Review every new file for: naming consistency, export cleanliness, documentation quality, code elegance. Ensure the template sparks joy - remove anything that feels forced or over-engineered. Add a CONTRIBUTING.md with clear guidelines."
+  ],
+  "acceptance_criteria": [
+    "security.js sanitizes HTML entities and masks PII data correctly",
+    "Rate limiter blocks operations exceeding configured threshold",
+    "track.js supports funnel tracking with step completion and dropout reporting",
+    "websocket.js manages connection lifecycle with auto-reconnect and heartbeat",
+    "WebSocket message queue holds messages during disconnection",
+    "Integration tests exercise multi-module flows end-to-end",
+    "README.md is rewritten with architecture overview, quick start, and philosophy section",
+    "CHANGELOG.md documents all 20 rounds of improvements",
+    "CONTRIBUTING.md provides clear guidelines for template users",
+    "All tests pass with 90%+ coverage",
+    "Every module can be independently removed without breaking others"
+  ],
+  "verification": [
+    "npx jest --passWithNoTests (all tests pass)",
+    "npx jest --coverage (90%+ maintained)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

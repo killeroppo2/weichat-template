@@ -7,8 +7,8 @@ jest.mock('../../miniprogram/config/index', () => ({
   })
 }));
 
-jest.mock('../../miniprogram/services/user', () => ({
-  getCachedUserSession: jest.fn()
+jest.mock('../../miniprogram/utils/token-store', () => ({
+  getCachedSession: jest.fn()
 }));
 
 jest.mock('../../miniprogram/constants/routes', () => ({
@@ -19,13 +19,13 @@ jest.mock('../../miniprogram/constants/routes', () => ({
 }));
 
 const { request, normalizeUrl, buildHeaders } = require('../../miniprogram/utils/request');
-const { getCachedUserSession } = require('../../miniprogram/services/user');
+const { getCachedSession } = require('../../miniprogram/utils/token-store');
 const { API_CODE, API_MESSAGE } = require('../../miniprogram/constants/api');
 
 describe('utils/request', () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    getCachedUserSession.mockReturnValue(null);
+    getCachedSession.mockReturnValue(null);
     getCurrentPages.mockReturnValue([{ route: 'pages/current/index' }]);
   });
 
@@ -81,25 +81,25 @@ describe('utils/request', () => {
     });
 
     it('does not attach Authorization when withAuth is false', () => {
-      getCachedUserSession.mockReturnValue({ openid: 'abc' });
+      getCachedSession.mockReturnValue({ openid: 'abc' });
       const result = buildHeaders({}, false);
       expect(result.Authorization).toBeUndefined();
     });
 
     it('attaches Authorization when withAuth is true and session exists', () => {
-      getCachedUserSession.mockReturnValue({ openid: 'user123' });
+      getCachedSession.mockReturnValue({ openid: 'user123' });
       const result = buildHeaders({}, true);
       expect(result.Authorization).toBe('Bearer user123');
     });
 
     it('does not attach Authorization when withAuth is true but no session', () => {
-      getCachedUserSession.mockReturnValue(null);
+      getCachedSession.mockReturnValue(null);
       const result = buildHeaders({}, true);
       expect(result.Authorization).toBeUndefined();
     });
 
     it('does not attach Authorization when session has no openid', () => {
-      getCachedUserSession.mockReturnValue({ openid: '' });
+      getCachedSession.mockReturnValue({ openid: '' });
       const result = buildHeaders({}, true);
       expect(result.Authorization).toBeUndefined();
     });
@@ -212,7 +212,7 @@ describe('utils/request', () => {
     });
 
     it('passes withAuth header to buildHeaders', async () => {
-      getCachedUserSession.mockReturnValue({ openid: 'tok123' });
+      getCachedSession.mockReturnValue({ openid: 'tok123' });
       wx.request.mockImplementation((opts) => {
         opts.success({ statusCode: 200, data: { code: 0, data: {} } });
       });

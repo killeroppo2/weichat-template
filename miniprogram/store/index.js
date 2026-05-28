@@ -1,4 +1,5 @@
 const listeners = new Set()
+const middlewares = []
 
 const state = {
   userSession: null,
@@ -9,12 +10,6 @@ function getState() {
   return {
     ...state
   }
-}
-
-function setState(patch = {}) {
-  Object.assign(state, patch)
-  emitChange()
-  return getState()
 }
 
 function resetState() {
@@ -38,9 +33,37 @@ function emitChange() {
   })
 }
 
+var rawSetState = function (patch) {
+  Object.assign(state, patch || {})
+  emitChange()
+  return getState()
+}
+
+var wrappedSetState = rawSetState
+
+function use(middleware) {
+  middlewares.push(middleware)
+
+  var storeApi = { getState, setState: rawSetState, subscribe }
+  var chain = middlewares.map(function (mw) {
+    return mw(storeApi)
+  })
+
+  var dispatch = chain.reduceRight(function (next, fn) {
+    return fn(next)
+  }, rawSetState)
+
+  wrappedSetState = dispatch
+}
+
+function setState(patch = {}) {
+  return wrappedSetState(patch)
+}
+
 module.exports = {
   getState,
   setState,
   resetState,
-  subscribe
+  subscribe,
+  use
 }
