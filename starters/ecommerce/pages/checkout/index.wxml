@@ -1,0 +1,30 @@
+<view class="checkout-page">
+  <view class="address-section" bindtap="handleSelectAddress">
+    <view wx:if="{{address}}">
+      <text class="address-name">{{address.name}} {{address.phone}}</text>
+      <text class="address-detail">{{address.detail}}</text>
+    </view>
+    <text wx:else class="address-placeholder">Select shipping address</text>
+  </view>
+  <view class="order-items">
+    <view class="order-item" wx:for="{{items}}" wx:key="id">
+      <image class="item-image" src="{{item.image}}" mode="aspectFill" />
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <view class="item-bottom">
+          <app-price value="{{item.price}}" />
+          <text class="item-qty">x{{item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="checkout-footer">
+    <view class="total-section">
+      <text>Total: </text>
+      <app-price value="{{totalPrice}}" />
+    </view>
+    <button class="btn-submit" bindtap="handleSubmitOrder" disabled="{{submitting}}">
+      {{submitting ? 'Submitting...' : 'Place Order'}}
+    </button>
+  </view>
+</view>

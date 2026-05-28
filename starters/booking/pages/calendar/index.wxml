@@ -1,0 +1,31 @@
+<view class="calendar-page">
+  <view class="calendar-header">
+    <view class="nav-btn" bindtap="handlePrevMonth">
+      <text>&#60;</text>
+    </view>
+    <text class="month-title">{{currentYear}}-{{currentMonth}}</text>
+    <view class="nav-btn" bindtap="handleNextMonth">
+      <text>&#62;</text>
+    </view>
+  </view>
+  <view class="weekdays">
+    <text class="weekday">Sun</text>
+    <text class="weekday">Mon</text>
+    <text class="weekday">Tue</text>
+    <text class="weekday">Wed</text>
+    <text class="weekday">Thu</text>
+    <text class="weekday">Fri</text>
+    <text class="weekday">Sat</text>
+  </view>
+  <view class="days-grid">
+    <view
+      class="day-cell {{item.available ? 'available' : ''}} {{item.date === selectedDate ? 'selected' : ''}} {{item.disabled ? 'disabled' : ''}}"
+      wx:for="{{days}}"
+      wx:key="index"
+      bindtap="handleDateTap"
+      data-date="{{item.date}}"
+    >
+      <text>{{item.day}}</text>
+    </view>
+  </view>
+</view>

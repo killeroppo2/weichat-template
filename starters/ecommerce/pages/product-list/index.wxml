@@ -1,0 +1,19 @@
+<view class="product-list">
+  <view class="search-bar">
+    <input placeholder="Search products" bindinput="handleSearch" value="{{keyword}}" />
+  </view>
+  <view class="product-grid">
+    <view
+      class="product-item"
+      wx:for="{{products}}"
+      wx:key="id"
+      bindtap="handleProductTap"
+      data-id="{{item.id}}"
+    >
+      <image class="product-image" src="{{item.image}}" mode="aspectFill" />
+      <text class="product-name">{{item.name}}</text>
+      <app-price value="{{item.price}}" />
+    </view>
+  </view>
+  <view class="loading" wx:if="{{loading}}">Loading...</view>
+</view>

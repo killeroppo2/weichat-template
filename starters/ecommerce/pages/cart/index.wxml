@@ -1,0 +1,31 @@
+<view class="cart-page">
+  <view class="cart-list" wx:if="{{items.length > 0}}">
+    <view class="cart-item" wx:for="{{items}}" wx:key="id">
+      <view class="item-select" bindtap="handleSelectItem" data-index="{{index}}">
+        <text class="{{item.selected ? 'checked' : 'unchecked'}}"></text>
+      </view>
+      <image class="item-image" src="{{item.image}}" mode="aspectFill" />
+      <view class="item-info">
+        <text class="item-name">{{item.name}}</text>
+        <app-price value="{{item.price}}" />
+        <app-quantity value="{{item.quantity}}" bindchange="handleQuantityChange" data-index="{{index}}" />
+      </view>
+      <view class="item-remove" bindtap="handleRemoveItem" data-index="{{index}}">
+        <text>Remove</text>
+      </view>
+    </view>
+  </view>
+  <view class="cart-empty" wx:if="{{!loading && items.length === 0}}">
+    <text>Your cart is empty</text>
+  </view>
+  <view class="cart-footer" wx:if="{{items.length > 0}}">
+    <view class="select-all" bindtap="handleSelectAll">
+      <text>{{selectedAll ? 'Deselect All' : 'Select All'}}</text>
+    </view>
+    <view class="footer-total">
+      <text>Total: </text>
+      <app-price value="{{totalPrice}}" />
+    </view>
+    <button class="btn-checkout" bindtap="handleCheckout">Checkout</button>
+  </view>
+</view>

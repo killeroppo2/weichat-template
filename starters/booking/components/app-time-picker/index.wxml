@@ -1,0 +1,13 @@
+<view class="time-picker">
+  <view
+    class="slot {{item.available ? 'available' : 'unavailable'}} {{selected === item.time ? 'selected' : ''}}"
+    wx:for="{{slots}}"
+    wx:key="time"
+    bindtap="handleSlotTap"
+    data-time="{{item.time}}"
+    data-available="{{item.available}}"
+  >
+    <text class="slot-time">{{item.time}}</text>
+    <text class="slot-label">{{item.available ? 'Open' : 'Booked'}}</text>
+  </view>
+</view>

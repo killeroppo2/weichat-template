@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Products",
+  "usingComponents": {
+    "app-price": "/components/app-price/index"
+  }
+}

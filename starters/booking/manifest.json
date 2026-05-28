@@ -1,0 +1,9 @@
+{
+  "name": "booking",
+  "description": "Booking system with calendar, time slots, and appointment management",
+  "type": "starter",
+  "modules": ["event-bus", "validator"],
+  "pages": ["calendar", "time-slots", "booking-list", "booking-detail"],
+  "services": ["booking", "schedule"],
+  "components": ["app-calendar", "app-time-picker"]
+}

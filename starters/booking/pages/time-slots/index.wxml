@@ -1,0 +1,21 @@
+<view class="time-slots-page">
+  <view class="date-header">
+    <text class="date-label">{{date}}</text>
+  </view>
+  <view class="slots-grid" wx:if="{{!loading}}">
+    <view
+      class="slot-item {{item.available ? '' : 'unavailable'}} {{selectedSlot && selectedSlot.time === item.time ? 'selected' : ''}}"
+      wx:for="{{slots}}"
+      wx:key="time"
+      bindtap="handleSlotTap"
+      data-index="{{index}}"
+    >
+      <text class="slot-time">{{item.time}}</text>
+      <text class="slot-status">{{item.available ? 'Available' : 'Booked'}}</text>
+    </view>
+  </view>
+  <view class="loading" wx:if="{{loading}}">Loading...</view>
+  <view class="footer" wx:if="{{selectedSlot}}">
+    <button class="btn-confirm" bindtap="handleConfirm">Confirm Selection</button>
+  </view>
+</view>

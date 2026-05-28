@@ -1,0 +1,5 @@
+<view class="price {{size}}">
+  <text class="currency">{{currency}}</text>
+  <text class="int-part">{{intPart}}</text>
+  <text class="dec-part">.{{decPart}}</text>
+</view>

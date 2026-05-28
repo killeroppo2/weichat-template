@@ -1,0 +1,9 @@
+{
+  "name": "ecommerce",
+  "description": "E-commerce starter kit with product catalog, cart, and checkout",
+  "type": "starter",
+  "modules": ["offline-queue", "image"],
+  "pages": ["product-list", "product-detail", "cart", "checkout"],
+  "services": ["product", "cart", "payment"],
+  "components": ["app-price", "app-quantity"]
+}

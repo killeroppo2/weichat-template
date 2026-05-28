@@ -1,0 +1,16 @@
+<view class="calendar">
+  <view class="weekday-row">
+    <text class="weekday" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+  </view>
+  <view class="day-grid">
+    <view
+      class="day {{item.available ? 'available' : ''}} {{item.date === selectedDate ? 'selected' : ''}} {{item.disabled ? 'disabled' : ''}}"
+      wx:for="{{days}}"
+      wx:key="index"
+      bindtap="handleDayTap"
+      data-date="{{item.date}}"
+    >
+      <text>{{item.day}}</text>
+    </view>
+  </view>
+</view>

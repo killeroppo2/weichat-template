@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Select Time",
+  "usingComponents": {
+    "app-time-picker": "/components/app-time-picker/index"
+  }
+}

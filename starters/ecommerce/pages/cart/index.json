@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Shopping Cart",
+  "usingComponents": {
+    "app-price": "/components/app-price/index",
+    "app-quantity": "/components/app-quantity/index"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Select Date",
+  "usingComponents": {
+    "app-calendar": "/components/app-calendar/index"
+  }
+}

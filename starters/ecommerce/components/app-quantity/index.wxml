@@ -1,0 +1,5 @@
+<view class="quantity-control">
+  <view class="btn minus {{value <= min ? 'disabled' : ''}}" bindtap="handleMinus">-</view>
+  <input class="qty-input" type="number" value="{{value}}" bindinput="handleInput" />
+  <view class="btn plus {{value >= max ? 'disabled' : ''}}" bindtap="handlePlus">+</view>
+</view>

@@ -1,0 +1,27 @@
+.price {
+  display: inline-flex;
+  align-items: baseline;
+  color: #ff3b30;
+}
+
+.price.large .int-part {
+  font-size: 40rpx;
+}
+
+.price.small .int-part {
+  font-size: 24rpx;
+}
+
+.currency {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.int-part {
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.dec-part {
+  font-size: 22rpx;
+}

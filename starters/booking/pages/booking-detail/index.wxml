@@ -1,0 +1,27 @@
+<view class="booking-detail-page" wx:if="{{booking}}">
+  <view class="detail-card">
+    <view class="detail-row">
+      <text class="detail-label">Date</text>
+      <text class="detail-value">{{booking.date}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">Time</text>
+      <text class="detail-value">{{booking.time}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">Status</text>
+      <text class="detail-value status-{{booking.status}}">{{booking.status}}</text>
+    </view>
+    <view class="detail-row" wx:if="{{booking.note}}">
+      <text class="detail-label">Note</text>
+      <text class="detail-value">{{booking.note}}</text>
+    </view>
+  </view>
+  <view class="actions" wx:if="{{booking.status === 'new'}}">
+    <button class="btn-confirm" bindtap="handleConfirmBooking">Confirm Booking</button>
+  </view>
+  <view class="actions" wx:if="{{booking.status === 'upcoming'}}">
+    <button class="btn-cancel" bindtap="handleCancelBooking">Cancel Booking</button>
+  </view>
+</view>
+<view class="loading" wx:if="{{loading}}">Loading...</view>

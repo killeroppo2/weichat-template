@@ -1,0 +1,25 @@
+<view class="booking-list-page">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'upcoming' ? 'active' : ''}}" bindtap="handleTabChange" data-value="upcoming">
+      <text>Upcoming</text>
+    </view>
+    <view class="tab {{activeTab === 'past' ? 'active' : ''}}" bindtap="handleTabChange" data-value="past">
+      <text>Past</text>
+    </view>
+    <view class="tab {{activeTab === 'cancelled' ? 'active' : ''}}" bindtap="handleTabChange" data-value="cancelled">
+      <text>Cancelled</text>
+    </view>
+  </view>
+  <view class="booking-items" wx:if="{{!loading && bookings.length > 0}}">
+    <view class="booking-item" wx:for="{{bookings}}" wx:key="id" bindtap="handleBookingTap" data-id="{{item.id}}">
+      <text class="booking-date">{{item.date}}</text>
+      <text class="booking-time">{{item.time}}</text>
+      <text class="booking-status {{item.status}}">{{item.status}}</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!loading && bookings.length === 0}}">
+    <text>No bookings found</text>
+  </view>
+  <view class="loading" wx:if="{{loading}}">Loading...</view>
+  <button class="btn-new" bindtap="handleNewBooking">New Booking</button>
+</view>
