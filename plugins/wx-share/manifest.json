@@ -1,0 +1,8 @@
+{
+  "name": "wx-share",
+  "description": "Share functionality with custom share card support",
+  "version": "1.0.0",
+  "hooks": ["onNavigate"],
+  "provides": ["setShareInfo", "getShareInfo", "getShareCard"],
+  "requires": []
+}

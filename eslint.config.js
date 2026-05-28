@@ -29,7 +29,10 @@ module.exports = [
         Component: 'readonly',
         Page: 'readonly',
         App: 'readonly',
-        getApp: 'readonly'
+        getApp: 'readonly',
+        // Other mini-program platform globals
+        my: 'readonly',
+        tt: 'readonly'
       }
     },
     rules: {

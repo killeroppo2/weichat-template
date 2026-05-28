@@ -19,7 +19,9 @@
     "check:circular": "node scripts/check-circular.js",
     "check:size": "node scripts/check-bundle-size.js",
     "check:api": "node scripts/check-api-consistency.js",
-    "docs:generate": "node scripts/generate-docs.js"
+    "docs:generate": "node scripts/generate-docs.js",
+    "plugin:add": "node scripts/plugin-add.js",
+    "plugin:remove": "node scripts/plugin-remove.js"
   },
   "lint-staged": {
     "*.js": [

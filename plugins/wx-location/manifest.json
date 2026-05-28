@@ -1,0 +1,8 @@
+{
+  "name": "wx-location",
+  "description": "Location services with permission error handling",
+  "version": "1.0.0",
+  "hooks": ["onError"],
+  "provides": ["getLocation", "watchLocation", "stopWatch"],
+  "requires": []
+}

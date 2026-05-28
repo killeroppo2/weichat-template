@@ -1,0 +1,8 @@
+{
+  "name": "wx-pay",
+  "description": "Payment flow skeleton with order management stubs",
+  "version": "1.0.0",
+  "hooks": ["onRequest"],
+  "provides": ["createOrder", "queryOrder", "closeOrder"],
+  "requires": []
+}
