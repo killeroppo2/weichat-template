@@ -2,7 +2,7 @@
   "id": "FEAT-001",
   "type": "feat",
   "description": "Module Manifest System + Module Check Script (Feature 2 from requirements). Foundation that other features (CLI wizard, starters) depend on.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create miniprogram/manifests/ directory with manifest.json files for each optional module. Each manifest: {name, description, depends:[], optional:[], removable:boolean, files:[]}. Modules to cover: websocket, offline-queue, network-monitor, circuit-breaker, event-bus, analytics, security, image, theme (config/theme.js + styles/), validator (utils/validator.js + utils/schemas.js), perf, feature-flags, plugin-system",
     "Create scripts/module-check.js that: lists all modules and their status (present/missing files), calculates removal impact (what other modules depend on it), validates dependency graph (detects cycles, missing deps). Use only fs/path (no external deps). Output formatted table to console.",
@@ -20,5 +20,5 @@
     "node scripts/module-check.js (outputs module list without error)"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "All 13 manifests created. module-check.js validates graph successfully. 14 new tests pass. Full suite: 929 tests pass, coverage thresholds met. Lint has pre-existing warnings in other files (no errors)."
 }
