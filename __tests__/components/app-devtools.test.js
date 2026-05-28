@@ -35,7 +35,7 @@ describe('components/app-devtools', () => {
   });
 
   describe('lifetimes', () => {
-    it('attached should set enabled to true in develop mode', () => {
+    it('attached should create devtools instance and set enabled to true in develop mode', () => {
       const ctx = {
         data: { ...config.data },
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
@@ -44,6 +44,8 @@ describe('components/app-devtools', () => {
       config.lifetimes.attached.call(ctx);
 
       expect(ctx.setData).toHaveBeenCalledWith({ enabled: true });
+      expect(ctx._devtoolsInstance).toBeDefined();
+      expect(ctx._devtoolsInstance.isActive()).toBe(true);
     });
 
     it('attached should set enabled to false in non-develop mode', () => {
@@ -92,8 +94,12 @@ describe('components/app-devtools', () => {
     it('refresh should update storeState, eventHistory, and requestLog', () => {
       const ctx = {
         data: { ...config.data },
+        _devtoolsInstance: null,
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
       };
+
+      // First create instance via attached
+      config.lifetimes.attached.call(ctx);
 
       config.methods.refresh.call(ctx);
 

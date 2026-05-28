@@ -8,7 +8,7 @@ var adapter = abstract.createAbstractAdapter('tt')
 
 adapter.request = function (options) {
   if (typeof tt !== 'undefined') return tt.request(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.getStorage = function (key) {
@@ -53,12 +53,12 @@ adapter.navigateBack = function (options) {
 
 adapter.login = function (options) {
   if (typeof tt !== 'undefined') return tt.login(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.requestPayment = function (options) {
   if (typeof tt !== 'undefined') return tt.requestPayment(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.showToast = function (options) {

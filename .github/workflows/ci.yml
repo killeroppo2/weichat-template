@@ -34,5 +34,8 @@ jobs:
       - name: Check API consistency
         run: node scripts/check-api-consistency.js
 
+      - name: Check module manifests
+        run: node scripts/module-check.js
+
       - name: Generate docs (validation)
         run: node scripts/generate-docs.js

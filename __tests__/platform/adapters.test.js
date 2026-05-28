@@ -43,10 +43,8 @@ describe('platform/adapters', () => {
       expect(alipayAdapter.platform).toBe('alipay')
     })
 
-    it('should throw when my is not available for request', () => {
-      expect(function () {
-        alipayAdapter.request({})
-      }).toThrow('Alipay runtime not available')
+    it('should reject when my is not available for request', () => {
+      return expect(alipayAdapter.request({})).rejects.toThrow('Alipay runtime not available')
     })
 
     it('should throw when my is not available for getStorage', () => {
@@ -67,10 +65,8 @@ describe('platform/adapters', () => {
       }).toThrow('Alipay runtime not available')
     })
 
-    it('should throw when my is not available for login', () => {
-      expect(function () {
-        alipayAdapter.login({})
-      }).toThrow('Alipay runtime not available')
+    it('should reject when my is not available for login', () => {
+      return expect(alipayAdapter.login({})).rejects.toThrow('Alipay runtime not available')
     })
 
     it('should throw when my is not available for getSystemInfo', () => {
@@ -101,10 +97,8 @@ describe('platform/adapters', () => {
       expect(ttAdapter.platform).toBe('tt')
     })
 
-    it('should throw when tt is not available for request', () => {
-      expect(function () {
-        ttAdapter.request({})
-      }).toThrow('TikTok runtime not available')
+    it('should reject when tt is not available for request', () => {
+      return expect(ttAdapter.request({})).rejects.toThrow('TikTok runtime not available')
     })
 
     it('should throw when tt is not available for getStorage', () => {
@@ -125,10 +119,8 @@ describe('platform/adapters', () => {
       }).toThrow('TikTok runtime not available')
     })
 
-    it('should throw when tt is not available for login', () => {
-      expect(function () {
-        ttAdapter.login({})
-      }).toThrow('TikTok runtime not available')
+    it('should reject when tt is not available for login', () => {
+      return expect(ttAdapter.login({})).rejects.toThrow('TikTok runtime not available')
     })
 
     it('should throw when tt is not available for getSystemInfo', () => {

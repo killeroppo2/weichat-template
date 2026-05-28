@@ -36,8 +36,8 @@ describe('components/app-toast', () => {
   });
 
   describe('data', () => {
-    it('should initialize timer as null', () => {
-      expect(config.data.timer).toBe(null);
+    it('should not store timer in reactive data', () => {
+      expect(config.data.timer).toBeUndefined();
     });
   });
 
@@ -45,9 +45,9 @@ describe('components/app-toast', () => {
     it('show should set visible to true and start timer', () => {
       const ctx = {
         data: { ...config.data, duration: 2000 },
+        _timer: null,
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
       };
-      // Bind all methods so this._startTimer is available
       Object.keys(config.methods).forEach(function (key) {
         ctx[key] = config.methods[key].bind(ctx);
       });
@@ -55,23 +55,27 @@ describe('components/app-toast', () => {
       config.methods.show.call(ctx);
 
       expect(ctx.setData).toHaveBeenCalledWith({ visible: true });
+      expect(ctx._timer).not.toBeNull();
     });
 
     it('hide should clear timer and set visible to false', () => {
       const timerId = setTimeout(() => {}, 1000);
       const ctx = {
-        data: { ...config.data, timer: timerId },
+        data: { ...config.data },
+        _timer: timerId,
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
       };
 
       config.methods.hide.call(ctx);
 
-      expect(ctx.setData).toHaveBeenCalledWith({ visible: false, timer: null });
+      expect(ctx.setData).toHaveBeenCalledWith({ visible: false });
+      expect(ctx._timer).toBeNull();
     });
 
     it('show should auto-hide after duration', () => {
       const ctx = {
         data: { ...config.data, duration: 2000 },
+        _timer: null,
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
       };
       Object.keys(config.methods).forEach(function (key) {
@@ -92,7 +96,8 @@ describe('components/app-toast', () => {
     it('_startTimer should clear existing timer before starting new one', () => {
       const existingTimer = setTimeout(() => {}, 5000);
       const ctx = {
-        data: { ...config.data, duration: 2000, timer: existingTimer },
+        data: { ...config.data, duration: 2000 },
+        _timer: existingTimer,
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
       };
       Object.keys(config.methods).forEach(function (key) {
@@ -101,11 +106,9 @@ describe('components/app-toast', () => {
 
       config.methods._startTimer.call(ctx);
 
-      // Should set a new timer
-      const timerCalls = ctx.setData.mock.calls.filter(
-        call => call[0].timer !== undefined
-      );
-      expect(timerCalls.length).toBeGreaterThan(0);
+      // Should set a new timer on this._timer
+      expect(ctx._timer).not.toBeNull();
+      expect(ctx._timer).not.toBe(existingTimer);
     });
   });
 
@@ -113,6 +116,7 @@ describe('components/app-toast', () => {
     it('visible observer should start timer when visible becomes true', () => {
       const ctx = {
         data: { ...config.data, duration: 2000 },
+        _timer: null,
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
       };
       Object.keys(config.methods).forEach(function (key) {
@@ -121,22 +125,21 @@ describe('components/app-toast', () => {
 
       config.observers.visible.call(ctx, true);
 
-      // Timer should be set
-      const timerCalls = ctx.setData.mock.calls.filter(
-        call => call[0].timer !== undefined
-      );
-      expect(timerCalls.length).toBeGreaterThan(0);
+      // Timer should be set on this._timer
+      expect(ctx._timer).not.toBeNull();
     });
 
     it('visible observer should not start timer when visible is false', () => {
       const ctx = {
         data: { ...config.data },
+        _timer: null,
         setData: jest.fn(function (patch) { Object.assign(ctx.data, patch); })
       };
 
       config.observers.visible.call(ctx, false);
 
       expect(ctx.setData).not.toHaveBeenCalled();
+      expect(ctx._timer).toBeNull();
     });
   });
 
@@ -144,7 +147,7 @@ describe('components/app-toast', () => {
     it('detached should clear timer if one exists', () => {
       const timerId = setTimeout(() => {}, 5000);
       const ctx = {
-        data: { timer: timerId }
+        _timer: timerId
       };
 
       // Should not throw
@@ -155,7 +158,7 @@ describe('components/app-toast', () => {
 
     it('detached should handle case when timer is null', () => {
       const ctx = {
-        data: { timer: null }
+        _timer: null
       };
 
       expect(() => {

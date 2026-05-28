@@ -1,7 +1,5 @@
 var devtools = require('../../utils/devtools')
 
-var devtoolsInstance = devtools.createDevTools({})
-
 Component({
   data: {
     visible: false,
@@ -13,7 +11,8 @@ Component({
 
   lifetimes: {
     attached() {
-      this.setData({ enabled: devtoolsInstance.isActive() })
+      this._devtoolsInstance = devtools.createDevTools({})
+      this.setData({ enabled: this._devtoolsInstance.isActive() })
     }
   },
 
@@ -24,9 +23,9 @@ Component({
 
     refresh() {
       this.setData({
-        storeState: devtoolsInstance.getStoreSnapshot(),
-        eventHistory: devtoolsInstance.getEventHistory(),
-        requestLog: devtoolsInstance.getRequestLog()
+        storeState: this._devtoolsInstance.getStoreSnapshot(),
+        eventHistory: this._devtoolsInstance.getEventHistory(),
+        requestLog: this._devtoolsInstance.getRequestLog()
       })
     }
   }

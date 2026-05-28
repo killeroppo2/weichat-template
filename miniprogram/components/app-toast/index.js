@@ -18,9 +18,7 @@ Component({
     }
   },
 
-  data: {
-    timer: null
-  },
+  data: {},
 
   observers: {
     visible: function (visible) {
@@ -32,8 +30,8 @@ Component({
 
   lifetimes: {
     detached() {
-      if (this.data.timer) {
-        clearTimeout(this.data.timer)
+      if (this._timer) {
+        clearTimeout(this._timer)
       }
     }
   },
@@ -45,21 +43,21 @@ Component({
     },
 
     hide() {
-      if (this.data.timer) {
-        clearTimeout(this.data.timer)
+      if (this._timer) {
+        clearTimeout(this._timer)
+        this._timer = null
       }
-      this.setData({ visible: false, timer: null })
+      this.setData({ visible: false })
     },
 
     _startTimer() {
       var self = this
-      if (self.data.timer) {
-        clearTimeout(self.data.timer)
+      if (self._timer) {
+        clearTimeout(self._timer)
       }
-      var timer = setTimeout(function () {
+      self._timer = setTimeout(function () {
         self.hide()
       }, self.data.duration)
-      self.setData({ timer: timer })
     }
   }
 })

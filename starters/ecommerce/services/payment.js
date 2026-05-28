@@ -1,16 +1,12 @@
+// NOTE: Replace the path below with the actual relative path to your project's request utility.
+// The request utility provides interceptors, auth token injection, and normalized error handling.
+var request = require('../../utils/request')
+
 function createPayment(orderId) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/payments/create',
-      method: 'POST',
-      data: { orderId: orderId },
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/payments/create',
+    method: 'POST',
+    data: { orderId: orderId }
   })
 }
 
@@ -33,16 +29,8 @@ function requestWxPay(paymentInfo) {
 }
 
 function getPaymentStatus(orderId) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/payments/status?orderId=' + orderId,
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/payments/status?orderId=' + orderId
   })
 }
 

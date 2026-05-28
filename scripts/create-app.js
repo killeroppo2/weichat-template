@@ -171,6 +171,71 @@ async function runInteractive() {
 
   var outputDir = path.resolve(process.cwd(), projectName)
   console.log('Output: ' + outputDir)
+
+  // Create project directory structure
+  var miniprogramDir = path.join(outputDir, 'miniprogram')
+  fs.mkdirSync(miniprogramDir, { recursive: true })
+
+  // Copy resolved module files
+  for (var f = 0; f < files.length; f++) {
+    var srcFile = path.join(rootDir, 'miniprogram', files[f])
+    var destFile = path.join(miniprogramDir, files[f])
+    if (fs.existsSync(srcFile)) {
+      fs.mkdirSync(path.dirname(destFile), { recursive: true })
+      fs.copyFileSync(srcFile, destFile)
+    }
+  }
+
+  // Copy starter kit files if applicable
+  var starterSrcDir = path.join(startersDir, projectType)
+  if (projectType !== 'custom' && fs.existsSync(starterSrcDir)) {
+    var starterPagesDir = path.join(starterSrcDir, 'pages')
+    var starterServicesDir = path.join(starterSrcDir, 'services')
+    var starterComponentsDir = path.join(starterSrcDir, 'components')
+
+    // Copy pages
+    if (fs.existsSync(starterPagesDir)) {
+      var destPagesDir = path.join(miniprogramDir, 'pages')
+      fs.mkdirSync(destPagesDir, { recursive: true })
+      var pageFiles = fs.readdirSync(starterPagesDir)
+      for (var p = 0; p < pageFiles.length; p++) {
+        var pageSrc = path.join(starterPagesDir, pageFiles[p])
+        var pageDest = path.join(destPagesDir, pageFiles[p])
+        if (fs.statSync(pageSrc).isFile()) {
+          fs.copyFileSync(pageSrc, pageDest)
+        }
+      }
+    }
+
+    // Copy services
+    if (fs.existsSync(starterServicesDir)) {
+      var destServicesDir = path.join(miniprogramDir, 'services')
+      fs.mkdirSync(destServicesDir, { recursive: true })
+      var serviceFiles = fs.readdirSync(starterServicesDir)
+      for (var s = 0; s < serviceFiles.length; s++) {
+        var svcSrc = path.join(starterServicesDir, serviceFiles[s])
+        var svcDest = path.join(destServicesDir, serviceFiles[s])
+        if (fs.statSync(svcSrc).isFile()) {
+          fs.copyFileSync(svcSrc, svcDest)
+        }
+      }
+    }
+
+    // Copy components
+    if (fs.existsSync(starterComponentsDir)) {
+      var destComponentsDir = path.join(miniprogramDir, 'components')
+      fs.mkdirSync(destComponentsDir, { recursive: true })
+      var componentFiles = fs.readdirSync(starterComponentsDir)
+      for (var c = 0; c < componentFiles.length; c++) {
+        var compSrc = path.join(starterComponentsDir, componentFiles[c])
+        var compDest = path.join(destComponentsDir, componentFiles[c])
+        if (fs.statSync(compSrc).isFile()) {
+          fs.copyFileSync(compSrc, compDest)
+        }
+      }
+    }
+  }
+
   console.log('\nProject scaffold created successfully.')
 }
 

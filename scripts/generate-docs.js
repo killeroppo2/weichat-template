@@ -131,8 +131,7 @@ function extractComponentInfo(content) {
       if (propsEnd !== -1) {
         var propsBody = content.substring(braceStart + 1, propsEnd)
         // Find property names: identifiers followed by : { at the top level of propsBody
-        var propDepth = 0
-        var propRegex = /(\w+)\s*:\s*[\{A-Z]/g
+        var propRegex = /(\w+)\s*:\s*[{A-Z]/g
         var propMatch
         while ((propMatch = propRegex.exec(propsBody)) !== null) {
           // Check we're at depth 0 in propsBody

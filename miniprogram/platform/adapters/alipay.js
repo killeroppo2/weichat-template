@@ -8,7 +8,7 @@ var adapter = abstract.createAbstractAdapter('alipay')
 
 adapter.request = function (options) {
   if (typeof my !== 'undefined') return my.request(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.getStorage = function (key) {
@@ -53,12 +53,12 @@ adapter.navigateBack = function (options) {
 
 adapter.login = function (options) {
   if (typeof my !== 'undefined') return my.getAuthCode(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.requestPayment = function (options) {
   if (typeof my !== 'undefined') return my.tradePay(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.showToast = function (options) {

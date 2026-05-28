@@ -1,77 +1,41 @@
+// NOTE: Replace the path below with the actual relative path to your project's request utility.
+// The request utility provides interceptors, auth token injection, and normalized error handling.
+var request = require('../../utils/request')
+
 function getCart() {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/cart',
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/cart'
   })
 }
 
 function addToCart(item) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/cart/add',
-      method: 'POST',
-      data: item,
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/cart/add',
+    method: 'POST',
+    data: item
   })
 }
 
 function updateCartItem(itemId, quantity) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/cart/update',
-      method: 'POST',
-      data: { itemId: itemId, quantity: quantity },
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/cart/update',
+    method: 'POST',
+    data: { itemId: itemId, quantity: quantity }
   })
 }
 
 function removeCartItem(itemId) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/cart/remove',
-      method: 'POST',
-      data: { itemId: itemId },
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/cart/remove',
+    method: 'POST',
+    data: { itemId: itemId }
   })
 }
 
 function clearCart() {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/cart/clear',
-      method: 'POST',
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/cart/clear',
+    method: 'POST'
   })
 }
 

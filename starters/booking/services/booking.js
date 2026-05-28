@@ -1,60 +1,32 @@
+// NOTE: Replace the path below with the actual relative path to your project's request utility.
+// The request utility provides interceptors, auth token injection, and normalized error handling.
+var request = require('../../utils/request')
+
 function getBookingList(params) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/bookings',
-      data: params,
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/bookings',
+    data: params
   })
 }
 
 function getBookingDetail(id) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/bookings/' + id,
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/bookings/' + id
   })
 }
 
 function createBooking(data) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/bookings',
-      method: 'POST',
-      data: data,
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/bookings',
+    method: 'POST',
+    data: data
   })
 }
 
 function cancelBooking(id) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/bookings/' + id + '/cancel',
-      method: 'POST',
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/bookings/' + id + '/cancel',
+    method: 'POST'
   })
 }
 

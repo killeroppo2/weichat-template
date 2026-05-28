@@ -1,29 +1,17 @@
+// NOTE: Replace the path below with the actual relative path to your project's request utility.
+// The request utility provides interceptors, auth token injection, and normalized error handling.
+var request = require('../../utils/request')
+
 function getProductList(params) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/products',
-      data: params,
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/products',
+    data: params
   })
 }
 
 function getProductDetail(id) {
-  return new Promise(function (resolve, reject) {
-    wx.request({
-      url: '/api/products/' + id,
-      success: function (res) {
-        resolve(res.data)
-      },
-      fail: function (err) {
-        reject(err)
-      }
-    })
+  return request({
+    url: '/api/products/' + id
   })
 }
 
