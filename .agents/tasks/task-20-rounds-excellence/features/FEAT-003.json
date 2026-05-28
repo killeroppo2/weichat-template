@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Phase 3 - Production Readiness (Rounds 11-15): Add schema-based data validation, offline queue with retry, image utilities, typed event bus, and design token/theme system.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Step 1 (Round 11 - Data Validation Library): Create miniprogram/utils/validator.js with a schema-based validation system. Support rules: required, minLength, maxLength, pattern (regex), custom validator function, type check (string/number/boolean/array/object). Return structured errors { field, rule, message }. Create miniprogram/utils/schemas.js with example schemas (orderFormSchema, loginFormSchema). Refactor behaviors/form-page.js to optionally use the new validator if a schema is provided.",
     "Step 2 (Round 12 - Offline Queue + Smart Retry): Create miniprogram/utils/offline-queue.js with: request queueing when network unavailable, automatic flush when network returns, persistence of queue to wx storage for crash recovery. Create miniprogram/utils/network-monitor.js that wraps wx.onNetworkStatusChange and provides isOnline()/onStatusChange(). Enhance retry.js to support: exponential backoff with jitter, max retries, retry conditions (only retry on network error or 5xx, not 4xx). Add circuit breaker pattern for repeated failures.",
@@ -27,5 +27,5 @@
     "npx jest --coverage (90%+ maintained)"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "All 745 tests pass (183 new tests added). Coverage at 98.96% statements, 90.95% branches. Added wx.getNetworkType, wx.onNetworkStatusChange, wx.offNetworkStatusChange, wx.getSystemInfoSync, and wx.createIntersectionObserver mocks to setup.js. Behavior tests need to spread methods onto the context object for lifetime hooks that call this.methodName()."
 }
