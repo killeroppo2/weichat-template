@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "CLI Wizard (Feature 1) + Business Starter Kits (Feature 3) + Template Version Upgrade (Feature 7). All scaffolding/generation tools.",
-  "status": "pending",
+  "status": "completed",
   "steps": [
     "Create scripts/create-app.js - interactive CLI using Node.js readline. Asks: project name, project type (ecommerce/booking/social/tool/content/custom), optional modules to include (checkboxes: websocket, offline, analytics, etc). Reads manifests from miniprogram/manifests/ to understand dependencies. Generates output directory with only selected modules' files copied.",
     "Create starters/ecommerce/ with: manifest.json, pages/ (product-list, product-detail, cart, checkout - each with index.js/json/wxml/wxss template files), services/ (product.js, cart.js, payment.js), components/ (app-price/index.js+json+wxml+wxss, app-quantity/index.js+json+wxml+wxss). Files should be realistic templates following existing patterns.",
@@ -27,5 +27,5 @@
     "node scripts/template-diff.js (runs without error)"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "All files created successfully. 61 files added. 34 new tests pass. Full suite: 963 tests pass, all coverage thresholds met. Lint passes (0 errors, 20 pre-existing warnings). CLI scripts run correctly: create-app --help shows usage, template-diff and template-upgrade produce reports."
 }
