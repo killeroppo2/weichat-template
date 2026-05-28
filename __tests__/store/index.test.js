@@ -79,6 +79,25 @@ describe('store/index', () => {
         expect.objectContaining({ userSession: null, appReady: false })
       );
     });
+
+    it('routes through middleware chain', () => {
+      const patches = [];
+      const trackingMiddleware = function (storeApi) {
+        return function (next) {
+          return function (patch) {
+            patches.push(patch);
+            return next(patch);
+          };
+        };
+      };
+      store.use(trackingMiddleware);
+      store.setState({ appReady: true });
+      store.resetState();
+      expect(patches).toEqual([
+        { appReady: true },
+        { userSession: null, appReady: false }
+      ]);
+    });
   });
 
   describe('subscribe', () => {

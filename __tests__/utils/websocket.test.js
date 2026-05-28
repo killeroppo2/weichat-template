@@ -306,6 +306,46 @@ describe('utils/websocket', () => {
       // Should still be connected
       expect(ws.getState()).toBe(WS_STATE.CONNECTED)
     })
+
+    it('should NOT reset heartbeat timeout on non-pong messages', () => {
+      var ws = createWebSocket({
+        url: 'wss://example.com',
+        heartbeatInterval: 5000,
+        heartbeatTimeout: 2000,
+        reconnect: true,
+        reconnectInterval: 100,
+        reconnectMax: 3
+      })
+      ws.connect()
+      mockSocketTask._triggerOpen()
+
+      // Trigger heartbeat
+      jest.advanceTimersByTime(5000)
+      // Receive a data message that is NOT a pong
+      mockSocketTask._triggerMessage('some data message')
+      // Timeout should still fire
+      jest.advanceTimersByTime(2000)
+      expect(ws.getState()).toBe(WS_STATE.RECONNECTING)
+    })
+
+    it('should reset heartbeat timeout on custom heartbeatResponse', () => {
+      var ws = createWebSocket({
+        url: 'wss://example.com',
+        heartbeatInterval: 5000,
+        heartbeatTimeout: 2000,
+        heartbeatResponse: 'alive',
+        reconnect: false
+      })
+      ws.connect()
+      mockSocketTask._triggerOpen()
+
+      jest.advanceTimersByTime(5000)
+      // Receive custom pong response
+      mockSocketTask._triggerMessage('alive')
+      jest.advanceTimersByTime(2000)
+      // Should still be connected
+      expect(ws.getState()).toBe(WS_STATE.CONNECTED)
+    })
   })
 
   describe('event handlers', () => {

@@ -3,6 +3,12 @@
  * @module utils/analytics
  */
 
+/**
+ * Module-level singleton state for user properties.
+ * All callers in the same runtime share this state. Use resetUserProperties() to clear
+ * between logical sessions (e.g., on logout) or in test teardown to avoid cross-test contamination.
+ * @type {Object.<string, *>}
+ */
 var userProperties = {}
 
 /**

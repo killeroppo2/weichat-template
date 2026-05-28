@@ -5,6 +5,7 @@ const {
   maskEmail,
   maskIdCard,
   sanitizeInput,
+  sanitizeForDisplay,
   isValidUrl,
   createRateLimiter
 } = require('../../miniprogram/utils/security')
@@ -169,6 +170,26 @@ describe('utils/security', () => {
 
     it('should strip multiple event handlers', () => {
       expect(sanitizeInput('<div onclick="bad()" onmouseover="evil()">ok</div>')).toBe('<div>ok</div>')
+    })
+
+    it('should strip unquoted event handlers', () => {
+      expect(sanitizeInput('<img onerror=alert(1)>')).toBe('<img>')
+      expect(sanitizeInput('<img src=x onerror=alert(1)>')).toBe('<img src=x>')
+    })
+  })
+
+  describe('sanitizeForDisplay', () => {
+    it('should be exported as the primary name', () => {
+      expect(typeof sanitizeForDisplay).toBe('function')
+    })
+
+    it('should be the same function as sanitizeInput', () => {
+      expect(sanitizeForDisplay).toBe(sanitizeInput)
+    })
+
+    it('should strip dangerous patterns for display', () => {
+      expect(sanitizeForDisplay('<script>evil()</script>safe')).toBe('safe')
+      expect(sanitizeForDisplay('<img onerror=alert(1)>')).toBe('<img>')
     })
   })
 

@@ -18,6 +18,7 @@ var WS_EVENT = WS_CONSTANTS.WS_EVENT
  * @param {number} [options.heartbeatInterval=30000] - Heartbeat interval in ms
  * @param {string} [options.heartbeatMessage='ping'] - Heartbeat message
  * @param {number} [options.heartbeatTimeout=5000] - Heartbeat pong timeout
+ * @param {string} [options.heartbeatResponse='pong'] - Expected pong response message
  * @returns {{ connect: function, disconnect: function, send: function, on: function, off: function, getState: function, destroy: function }}
  */
 function createWebSocket(options) {
@@ -30,6 +31,7 @@ function createWebSocket(options) {
   var heartbeatInterval = opts.heartbeatInterval || 30000
   var heartbeatMessage = opts.heartbeatMessage || 'ping'
   var heartbeatTimeout = opts.heartbeatTimeout || 5000
+  var heartbeatResponse = opts.heartbeatResponse || 'pong'
 
   var state = WS_STATE.DISCONNECTED
   var socketTask = null
@@ -198,8 +200,12 @@ function createWebSocket(options) {
     })
 
     socketTask.onMessage(function (res) {
-      resetHeartbeatTimeout()
-      emit(WS_EVENT.MESSAGE, res.data)
+      var data = res.data
+      // Only reset heartbeat timeout on pong responses, not arbitrary messages
+      if (data === heartbeatResponse) {
+        resetHeartbeatTimeout()
+      }
+      emit(WS_EVENT.MESSAGE, data)
     })
 
     socketTask.onError(function (err) {

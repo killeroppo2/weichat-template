@@ -3,17 +3,23 @@
  * @returns {{use: function(Function, Function): number, eject: function(number): void, forEach: function(Function): void}}
  */
 function createInterceptorManager() {
-  const handlers = []
-  let nextId = 0
+  var handlers = []
+  var nextId = 0
 
   function use(fulfilled, rejected) {
-    const id = nextId++
-    handlers.push({ id, fulfilled, rejected })
+    var id = nextId++
+    handlers.push({ id: id, fulfilled: fulfilled, rejected: rejected })
     return id
   }
 
   function eject(id) {
-    const index = handlers.findIndex(function (h) { return h.id === id })
+    var index = -1
+    for (var i = 0; i < handlers.length; i++) {
+      if (handlers[i].id === id) {
+        index = i
+        break
+      }
+    }
     if (index !== -1) {
       handlers.splice(index, 1)
     }
@@ -26,12 +32,12 @@ function createInterceptorManager() {
   }
 
   return {
-    use,
-    eject,
-    forEach
+    use: use,
+    eject: eject,
+    forEach: forEach
   }
 }
 
 module.exports = {
-  createInterceptorManager
+  createInterceptorManager: createInterceptorManager
 }

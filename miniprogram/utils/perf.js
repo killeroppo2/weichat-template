@@ -1,4 +1,11 @@
+/**
+ * Module-level singleton state for performance marks and measurements.
+ * All callers in the same runtime share this state. Use clearMetrics() to reset
+ * between logical sessions or in test teardown to avoid cross-test contamination.
+ * @type {Object.<string, number>}
+ */
 var marks = {}
+/** @type {Array.<{name: string, duration: number, timestamp: number, startMark?: string, endMark?: string}>} */
 var measurements = []
 
 function mark(name) {

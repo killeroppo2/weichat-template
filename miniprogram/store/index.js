@@ -17,9 +17,7 @@ function getState() {
 }
 
 function resetState() {
-  state.userSession = null
-  state.appReady = false
-  emitChange()
+  return wrappedSetState({ userSession: null, appReady: false })
 }
 
 /**

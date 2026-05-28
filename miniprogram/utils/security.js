@@ -99,22 +99,36 @@ function maskIdCard(id) {
 }
 
 /**
- * Sanitize input by stripping script tags, event handlers, and javascript: protocol.
+ * Sanitize user-generated content for display by stripping known dangerous patterns.
+ *
+ * IMPORTANT: This is defense-in-depth for display only, NOT a security boundary.
+ * It uses regex-based stripping which cannot catch all possible XSS vectors
+ * (e.g., encoded entities, deeply nested tags). In a miniprogram context, the
+ * rich-text component provides the actual security layer. Use this as a pre-filter
+ * to reduce obviously dangerous content before rendering.
+ *
  * @param {string} str - Input string
- * @returns {string} Sanitized string
+ * @returns {string} Sanitized string with known dangerous patterns removed
  */
-function sanitizeInput(str) {
+function sanitizeForDisplay(str) {
   if (typeof str !== 'string') {
     return ''
   }
   // Remove script tags and their content
   var result = str.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-  // Remove event handlers (on* attributes)
+  // Remove event handlers (on* attributes) - quoted values
   result = result.replace(/\s*on\w+\s*=\s*["'][^"']*["']/gi, '')
+  // Remove event handlers (on* attributes) - unquoted values
+  result = result.replace(/\s*on\w+\s*=\s*[^\s>]+/gi, '')
   // Remove javascript: protocol
   result = result.replace(/javascript\s*:/gi, '')
   return result
 }
+
+/**
+ * @deprecated Use sanitizeForDisplay instead. This alias exists for backward compatibility.
+ */
+var sanitizeInput = sanitizeForDisplay
 
 /**
  * Validate a URL, rejecting dangerous protocols.
@@ -224,6 +238,7 @@ module.exports = {
   maskPhone: maskPhone,
   maskEmail: maskEmail,
   maskIdCard: maskIdCard,
+  sanitizeForDisplay: sanitizeForDisplay,
   sanitizeInput: sanitizeInput,
   isValidUrl: isValidUrl,
   createRateLimiter: createRateLimiter

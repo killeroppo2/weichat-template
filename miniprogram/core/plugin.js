@@ -1,6 +1,23 @@
 /**
  * @file Plugin system for extensible app architecture.
  * Plugins can hook into request, response, state changes, navigation, and error handling.
+ *
+ * DESIGN NOTE: The template's subsystems (interceptors, middleware, guards, error handlers)
+ * serve as direct, dedicated extension points for their respective concerns. The plugin system
+ * is opt-in infrastructure for consumer apps that want a single unified hook layer spanning
+ * multiple concerns.
+ *
+ * Consumers must explicitly call `pluginSystem.hook(hookName, ...args)` at the appropriate
+ * points in their code to trigger registered plugin handlers. This is by design - the plugin
+ * system does not auto-wire into request.js, store, or router because those modules already
+ * have their own composable extension mechanisms (interceptors, middleware, guards).
+ *
+ * Example wiring in a consumer app:
+ *   var pluginSystem = require('./core/plugin').createPluginSystem()
+ *   // In your request wrapper:
+ *   pluginSystem.hook('onRequest', requestConfig)
+ *   // In your store wrapper:
+ *   pluginSystem.hook('onStateChange', prevState, nextState)
  */
 
 const SUPPORTED_HOOKS = ['onRequest', 'onResponse', 'onStateChange', 'onNavigate', 'onError']
