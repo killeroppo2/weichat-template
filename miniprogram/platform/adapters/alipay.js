@@ -28,27 +28,27 @@ adapter.removeStorage = function (key) {
 
 adapter.navigateTo = function (options) {
   if (typeof my !== 'undefined') return my.navigateTo(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.redirectTo = function (options) {
   if (typeof my !== 'undefined') return my.redirectTo(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.reLaunch = function (options) {
   if (typeof my !== 'undefined') return my.reLaunch(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.switchTab = function (options) {
   if (typeof my !== 'undefined') return my.switchTab(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.navigateBack = function (options) {
   if (typeof my !== 'undefined') return my.navigateBack(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.login = function (options) {
@@ -63,12 +63,12 @@ adapter.requestPayment = function (options) {
 
 adapter.showToast = function (options) {
   if (typeof my !== 'undefined') return my.showToast(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.showModal = function (options) {
   if (typeof my !== 'undefined') return my.confirm(options)
-  throw new Error('Alipay runtime not available')
+  return Promise.reject(new Error('Alipay runtime not available'))
 }
 
 adapter.getSystemInfo = function () {

@@ -6,7 +6,8 @@ var {
   resolveModules,
   getModuleFiles,
   categorizeFiles,
-  loadManifests
+  loadManifests,
+  copyDirRecursive
 } = require('../../scripts/create-app')
 
 describe('create-app', function () {
@@ -192,6 +193,37 @@ describe('create-app', function () {
       expect(result.pages).toEqual([])
       expect(result.services).toEqual([])
       expect(result.components).toEqual([])
+    })
+  })
+
+  describe('copyDirRecursive', function () {
+    it('copies files from source to destination', function () {
+      fs.readdirSync.mockReturnValue(['file1.js', 'file2.js'])
+      fs.statSync.mockReturnValue({ isDirectory: function () { return false } })
+      fs.mkdirSync.mockReturnValue(undefined)
+      fs.copyFileSync.mockReturnValue(undefined)
+
+      copyDirRecursive('/src', '/dest')
+
+      expect(fs.mkdirSync).toHaveBeenCalledWith('/dest', { recursive: true })
+      expect(fs.copyFileSync).toHaveBeenCalledTimes(2)
+    })
+
+    it('recursively copies subdirectories', function () {
+      fs.mkdirSync.mockReturnValue(undefined)
+      fs.copyFileSync.mockReturnValue(undefined)
+      fs.readdirSync
+        .mockReturnValueOnce(['subdir'])
+        .mockReturnValueOnce(['index.js'])
+      fs.statSync
+        .mockReturnValueOnce({ isDirectory: function () { return true } })
+        .mockReturnValueOnce({ isDirectory: function () { return false } })
+
+      copyDirRecursive('/src', '/dest')
+
+      expect(fs.mkdirSync).toHaveBeenCalledWith('/dest', { recursive: true })
+      expect(fs.mkdirSync).toHaveBeenCalledWith('/dest/subdir', { recursive: true })
+      expect(fs.copyFileSync).toHaveBeenCalledWith('/src/subdir/index.js', '/dest/subdir/index.js')
     })
   })
 })

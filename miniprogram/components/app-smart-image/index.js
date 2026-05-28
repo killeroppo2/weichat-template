@@ -49,6 +49,7 @@ Component({
     },
 
     onError() {
+      if (this.data.errored) return
       this.setData({
         errored: true,
         currentSrc: this.data.fallback

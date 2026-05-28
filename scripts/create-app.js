@@ -109,6 +109,20 @@ function askQuestion(rl, question) {
   })
 }
 
+function copyDirRecursive(src, dest) {
+  fs.mkdirSync(dest, { recursive: true })
+  var entries = fs.readdirSync(src)
+  for (var i = 0; i < entries.length; i++) {
+    var srcPath = path.join(src, entries[i])
+    var destPath = path.join(dest, entries[i])
+    if (fs.statSync(srcPath).isDirectory()) {
+      copyDirRecursive(srcPath, destPath)
+    } else {
+      fs.copyFileSync(srcPath, destPath)
+    }
+  }
+}
+
 async function runInteractive() {
   var rl = readline.createInterface({
     input: process.stdin,
@@ -196,43 +210,19 @@ async function runInteractive() {
     // Copy pages
     if (fs.existsSync(starterPagesDir)) {
       var destPagesDir = path.join(miniprogramDir, 'pages')
-      fs.mkdirSync(destPagesDir, { recursive: true })
-      var pageFiles = fs.readdirSync(starterPagesDir)
-      for (var p = 0; p < pageFiles.length; p++) {
-        var pageSrc = path.join(starterPagesDir, pageFiles[p])
-        var pageDest = path.join(destPagesDir, pageFiles[p])
-        if (fs.statSync(pageSrc).isFile()) {
-          fs.copyFileSync(pageSrc, pageDest)
-        }
-      }
+      copyDirRecursive(starterPagesDir, destPagesDir)
     }
 
     // Copy services
     if (fs.existsSync(starterServicesDir)) {
       var destServicesDir = path.join(miniprogramDir, 'services')
-      fs.mkdirSync(destServicesDir, { recursive: true })
-      var serviceFiles = fs.readdirSync(starterServicesDir)
-      for (var s = 0; s < serviceFiles.length; s++) {
-        var svcSrc = path.join(starterServicesDir, serviceFiles[s])
-        var svcDest = path.join(destServicesDir, serviceFiles[s])
-        if (fs.statSync(svcSrc).isFile()) {
-          fs.copyFileSync(svcSrc, svcDest)
-        }
-      }
+      copyDirRecursive(starterServicesDir, destServicesDir)
     }
 
     // Copy components
     if (fs.existsSync(starterComponentsDir)) {
       var destComponentsDir = path.join(miniprogramDir, 'components')
-      fs.mkdirSync(destComponentsDir, { recursive: true })
-      var componentFiles = fs.readdirSync(starterComponentsDir)
-      for (var c = 0; c < componentFiles.length; c++) {
-        var compSrc = path.join(starterComponentsDir, componentFiles[c])
-        var compDest = path.join(destComponentsDir, componentFiles[c])
-        if (fs.statSync(compSrc).isFile()) {
-          fs.copyFileSync(compSrc, compDest)
-        }
-      }
+      copyDirRecursive(starterComponentsDir, destComponentsDir)
     }
   }
 
@@ -251,6 +241,7 @@ if (require.main === module) {
     resolveModules: resolveModules,
     getModuleFiles: getModuleFiles,
     categorizeFiles: categorizeFiles,
-    loadManifests: loadManifests
+    loadManifests: loadManifests,
+    copyDirRecursive: copyDirRecursive
   }
 }

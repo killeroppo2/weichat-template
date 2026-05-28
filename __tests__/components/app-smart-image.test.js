@@ -134,5 +134,18 @@ describe('components/app-smart-image', () => {
       });
       expect(ctx.triggerEvent).toHaveBeenCalledWith('error');
     });
+
+    it('onError should not fire again if already errored', () => {
+      const ctx = {
+        data: { ...config.data, errored: true, fallback: '/images/fallback.png' },
+        setData: jest.fn(),
+        triggerEvent: jest.fn()
+      };
+
+      config.methods.onError.call(ctx);
+
+      expect(ctx.setData).not.toHaveBeenCalled();
+      expect(ctx.triggerEvent).not.toHaveBeenCalled();
+    });
   });
 });

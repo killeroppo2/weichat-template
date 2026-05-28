@@ -28,27 +28,27 @@ adapter.removeStorage = function (key) {
 
 adapter.navigateTo = function (options) {
   if (typeof tt !== 'undefined') return tt.navigateTo(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.redirectTo = function (options) {
   if (typeof tt !== 'undefined') return tt.redirectTo(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.reLaunch = function (options) {
   if (typeof tt !== 'undefined') return tt.reLaunch(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.switchTab = function (options) {
   if (typeof tt !== 'undefined') return tt.switchTab(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.navigateBack = function (options) {
   if (typeof tt !== 'undefined') return tt.navigateBack(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.login = function (options) {
@@ -63,12 +63,12 @@ adapter.requestPayment = function (options) {
 
 adapter.showToast = function (options) {
   if (typeof tt !== 'undefined') return tt.showToast(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.showModal = function (options) {
   if (typeof tt !== 'undefined') return tt.showModal(options)
-  throw new Error('TikTok runtime not available')
+  return Promise.reject(new Error('TikTok runtime not available'))
 }
 
 adapter.getSystemInfo = function () {

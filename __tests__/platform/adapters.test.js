@@ -59,10 +59,20 @@ describe('platform/adapters', () => {
       }).toThrow('Alipay runtime not available')
     })
 
-    it('should throw when my is not available for navigateTo', () => {
-      expect(function () {
-        alipayAdapter.navigateTo({})
-      }).toThrow('Alipay runtime not available')
+    it('should reject when my is not available for navigateTo', () => {
+      return expect(alipayAdapter.navigateTo({})).rejects.toThrow('Alipay runtime not available')
+    })
+
+    it('should reject when my is not available for redirectTo', () => {
+      return expect(alipayAdapter.redirectTo({})).rejects.toThrow('Alipay runtime not available')
+    })
+
+    it('should reject when my is not available for showToast', () => {
+      return expect(alipayAdapter.showToast({})).rejects.toThrow('Alipay runtime not available')
+    })
+
+    it('should reject when my is not available for showModal', () => {
+      return expect(alipayAdapter.showModal({})).rejects.toThrow('Alipay runtime not available')
     })
 
     it('should reject when my is not available for login', () => {
@@ -113,10 +123,20 @@ describe('platform/adapters', () => {
       }).toThrow('TikTok runtime not available')
     })
 
-    it('should throw when tt is not available for navigateTo', () => {
-      expect(function () {
-        ttAdapter.navigateTo({})
-      }).toThrow('TikTok runtime not available')
+    it('should reject when tt is not available for navigateTo', () => {
+      return expect(ttAdapter.navigateTo({})).rejects.toThrow('TikTok runtime not available')
+    })
+
+    it('should reject when tt is not available for redirectTo', () => {
+      return expect(ttAdapter.redirectTo({})).rejects.toThrow('TikTok runtime not available')
+    })
+
+    it('should reject when tt is not available for showToast', () => {
+      return expect(ttAdapter.showToast({})).rejects.toThrow('TikTok runtime not available')
+    })
+
+    it('should reject when tt is not available for showModal', () => {
+      return expect(ttAdapter.showModal({})).rejects.toThrow('TikTok runtime not available')
     })
 
     it('should reject when tt is not available for login', () => {
