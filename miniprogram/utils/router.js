@@ -50,10 +50,22 @@ function route(method, path, params = {}) {
   })
 }
 
+/**
+ * Navigate to a new page with guard chain support.
+ * @param {string} path - Target page path
+ * @param {Object} [params={}] - Query parameters
+ * @returns {Promise<*>} Navigation result
+ */
 function navigateTo(path, params = {}) {
   return routeWithGuards('navigateTo', path, params)
 }
 
+/**
+ * Redirect to a page (replaces current page in stack).
+ * @param {string} path - Target page path
+ * @param {Object} [params={}] - Query parameters
+ * @returns {Promise<*>} Navigation result
+ */
 function redirectTo(path, params = {}) {
   return routeWithGuards('redirectTo', path, params)
 }

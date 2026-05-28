@@ -1,7 +1,13 @@
 const DEFAULT_ENV_ID = 'your-cloud-env-id'
 const { ENVIRONMENTS, resolveEnvConfig } = require('./env')
+const { createFeatureFlagManager } = require('./feature-flags')
 
 let _cachedConfig = null
+
+const featureFlags = createFeatureFlagManager({
+  orderDataSource: 'mock',
+  uploadProvider: 'mock'
+})
 
 function getRuntimeConfig() {
   if (!_cachedConfig) {
@@ -36,5 +42,6 @@ const config = getRuntimeConfig()
 module.exports = {
   ...config,
   ENVIRONMENTS,
-  getRuntimeConfig
+  getRuntimeConfig,
+  featureFlags
 }

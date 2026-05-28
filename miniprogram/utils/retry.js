@@ -2,6 +2,12 @@ function defaultShouldRetry() {
   return true
 }
 
+/**
+ * Retry a function with exponential backoff.
+ * @param {function(): Promise<*>} fn - Async function to retry
+ * @param {{maxRetries?: number, baseDelay?: number, shouldRetry?: function(Error, number): boolean}} [options] - Retry config
+ * @returns {Promise<*>} Result of the function or final rejection
+ */
 function retry(fn, options = {}) {
   const {
     maxRetries = 3,

@@ -116,6 +116,11 @@ function runResponseInterceptors(response) {
   return chain
 }
 
+/**
+ * Make an HTTP request via wx.request with interceptor support.
+ * @param {import('../types').RequestOptions} options - Request configuration
+ * @returns {Promise<*>} Resolved response data or rejected error
+ */
 function request(options = {}) {
   const runtimeConfig = config.getRuntimeConfig()
   const {

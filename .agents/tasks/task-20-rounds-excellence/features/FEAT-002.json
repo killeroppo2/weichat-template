@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Phase 2 - Developer Experience (Rounds 6-10): Add linting/formatting/CI pipeline, enhance scaffolding scripts, add JSDoc type annotations, add plugin/extension system, and add feature flag system with environment-aware config.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Step 1 (Round 6 - CI/CD + Linting): Add .eslintrc.js with rules matching existing code style. Add .prettierrc matching existing formatting. Add lint and format scripts to package.json. Add .github/workflows/ci.yml with lint + test jobs. Add .husky/ pre-commit hook running lint-staged. Add lint-staged config to package.json. Install eslint, prettier, husky, lint-staged as devDependencies.",
     "Step 2 (Round 7 - Enhanced Scaffolding): Create scripts/new-component.js to generate component scaffolds (index.js, index.json, index.wxml, index.wxss) in miniprogram/components/. Create templates/components/ with a default component template. Create scripts/new-service.js that generates a full service module with mock + api + barrel export update. Update scripts/new-module.js to also generate a corresponding test file in __tests__/services/modules/.",

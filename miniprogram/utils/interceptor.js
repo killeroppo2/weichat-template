@@ -1,3 +1,7 @@
+/**
+ * Create an interceptor manager for request/response pipeline.
+ * @returns {{use: function(Function, Function): number, eject: function(number): void, forEach: function(Function): void}}
+ */
 function createInterceptorManager() {
   const handlers = []
   let nextId = 0

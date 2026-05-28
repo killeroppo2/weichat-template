@@ -6,6 +6,10 @@ const state = {
   appReady: false
 }
 
+/**
+ * Get a shallow copy of the current store state.
+ * @returns {import('../types').StoreState} Current state
+ */
 function getState() {
   return {
     ...state
@@ -18,6 +22,11 @@ function resetState() {
   emitChange()
 }
 
+/**
+ * Subscribe to state changes.
+ * @param {function(import('../types').StoreState): void} listener - Callback on state change
+ * @returns {function(): void} Unsubscribe function
+ */
 function subscribe(listener) {
   listeners.add(listener)
 
@@ -56,6 +65,11 @@ function use(middleware) {
   wrappedSetState = dispatch
 }
 
+/**
+ * Update store state with a partial patch (merges into current state).
+ * @param {Partial<import('../types').StoreState>} patch - State fields to update
+ * @returns {import('../types').StoreState} Updated state
+ */
 function setState(patch = {}) {
   return wrappedSetState(patch)
 }
