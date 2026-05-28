@@ -73,6 +73,30 @@ global.wx = {
     if (opts && opts.success) {
       opts.success({ tempFiles: [{ tempFilePath: '/tmp/test.jpg' }] });
     }
+  }),
+
+  // Network status
+  getNetworkType: jest.fn().mockImplementation(function (opts) {
+    if (opts && opts.success) {
+      opts.success({ networkType: 'wifi' });
+    }
+  }),
+  onNetworkStatusChange: jest.fn(),
+  offNetworkStatusChange: jest.fn(),
+
+  // System info
+  getSystemInfoSync: jest.fn().mockReturnValue({
+    theme: 'light',
+    platform: 'devtools',
+    screenWidth: 375,
+    screenHeight: 667
+  }),
+
+  // IntersectionObserver
+  createIntersectionObserver: jest.fn().mockReturnValue({
+    relativeToViewport: jest.fn().mockReturnThis(),
+    observe: jest.fn(),
+    disconnect: jest.fn()
   })
 };
 

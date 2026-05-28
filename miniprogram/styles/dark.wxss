@@ -1,0 +1,34 @@
+/* Design Token System - Dark Theme Overrides */
+page[data-theme="dark"] {
+  /* Colors - Primary (slightly brighter for dark bg) */
+  --color-primary: #4096ff;
+  --color-primary-light: #69b1ff;
+  --color-primary-dark: #1677ff;
+
+  /* Colors - Semantic */
+  --color-secondary: #9254de;
+  --color-success: #73d13d;
+  --color-warning: #ffc53d;
+  --color-error: #ff7875;
+  --color-info: #4096ff;
+
+  /* Colors - Text (light on dark) */
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #bfbfbf;
+  --color-text-tertiary: #8c8c8c;
+  --color-text-disabled: #595959;
+
+  /* Colors - Background (dark) */
+  --color-bg-primary: #1a1a1a;
+  --color-bg-secondary: #262626;
+  --color-bg-tertiary: #303030;
+
+  /* Colors - Border (subtle on dark) */
+  --color-border: #434343;
+  --color-border-light: #303030;
+
+  /* Shadows (stronger for dark backgrounds) */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.5);
+}
