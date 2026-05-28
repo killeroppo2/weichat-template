@@ -1,0 +1,8 @@
+{
+  "name": "security",
+  "description": "Input sanitization, XSS prevention, and security utilities",
+  "depends": [],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/security.js"]
+}

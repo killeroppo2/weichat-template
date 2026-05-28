@@ -1,0 +1,8 @@
+{
+  "name": "perf",
+  "description": "Performance monitoring and timing utilities",
+  "depends": ["event-bus"],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/perf.js"]
+}

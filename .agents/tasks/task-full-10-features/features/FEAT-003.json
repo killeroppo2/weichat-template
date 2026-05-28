@@ -1,0 +1,34 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Expanded Component Library (Feature 4): 8 new components with full tests. Plus Store DevTools (Feature 5).",
+  "status": "pending",
+  "steps": [
+    "Create miniprogram/components/app-modal/ (index.js/json/wxml/wxss) - Custom modal with show/hide, slots for header/body/footer, mask click to close, animation class. Properties: visible(Boolean), title(String), showClose(Boolean). Events: close, confirm.",
+    "Create miniprogram/components/app-tabs/ (index.js/json/wxml/wxss) - Tab switching with lazy rendering. Properties: tabs(Array), activeIndex(Number), lazy(Boolean). Events: change. Methods: switchTab.",
+    "Create miniprogram/components/app-form-field/ (index.js/json/wxml/wxss) - Form field wrapper. Properties: label(String), required(Boolean), error(String), hint(String). Slot for input element.",
+    "Create miniprogram/components/app-infinite-list/ (index.js/json/wxml/wxss) - Infinite scroll. Properties: loading(Boolean), hasMore(Boolean), threshold(Number). Events: loadmore. Uses IntersectionObserver.",
+    "Create miniprogram/components/app-skeleton/ (index.js/json/wxml/wxss) - Skeleton placeholder. Properties: rows(Number), avatar(Boolean), animated(Boolean).",
+    "Create miniprogram/components/app-action-sheet/ (index.js/json/wxml/wxss) - Bottom action panel. Properties: visible(Boolean), actions(Array), cancelText(String). Events: select, cancel.",
+    "Create miniprogram/components/app-toast/ (index.js/json/wxml/wxss) - Custom toast. Properties: message(String), type(String: success/error/info), duration(Number), visible(Boolean). Auto-hide timer.",
+    "Create miniprogram/components/app-smart-image/ (index.js/json/wxml/wxss) - Image with lazy-load, compression params, fallback src, placeholder. Properties: src(String), fallback(String), placeholder(String), lazy(Boolean), quality(Number). Events: load, error.",
+    "Create miniprogram/utils/devtools.js - DevTools utility. Only active when wx.getAccountInfoSync().miniProgram.envVersion === 'develop'. Exposes: getStoreSnapshot (reads store), getEventHistory (reads event-bus history), getRequestLog (maintains internal log array), toggle. Factory function pattern matching other utils.",
+    "Create miniprogram/components/app-devtools/ (index.js/json/wxml/wxss) - Floating debug panel component. Shows store state, event history, request log. Toggle visibility. Only renders in develop mode.",
+    "Create tests for ALL new components and devtools: __tests__/components/app-modal.test.js, app-tabs.test.js, app-form-field.test.js, app-infinite-list.test.js, app-skeleton.test.js, app-action-sheet.test.js, app-toast.test.js, app-smart-image.test.js, app-devtools.test.js, __tests__/utils/devtools.test.js. Follow the pattern in __tests__/components/app-card.test.js but test actual behavioral logic (methods, event triggers, timer behavior)."
+  ],
+  "acceptance_criteria": [
+    "8 new component directories exist in miniprogram/components/ with all 4 files each",
+    "miniprogram/utils/devtools.js exists with factory function",
+    "miniprogram/components/app-devtools/ exists",
+    "All 10 new test files exist and pass",
+    "Tests exercise actual component methods/logic, not just property schemas",
+    "npx jest --coverage passes with all thresholds met",
+    "npm run lint passes"
+  ],
+  "verification": [
+    "npx jest --coverage (all tests pass, thresholds met)",
+    "npm run lint (passes)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

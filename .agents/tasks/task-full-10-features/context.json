@@ -1,0 +1,31 @@
+{
+  "project_type": "WeChat Mini-Program starter template with CloudBase, plugin system, full utility layer",
+  "language": "JavaScript (CommonJS, ES5-ish style with var, function declarations)",
+  "build_system": "npm scripts - no compilation step, lint + test only",
+  "test_framework": "Jest 29 with custom wx mock in __tests__/helpers/setup.js, tests in __tests__/ mirroring source structure",
+  "build_command": "npm run lint",
+  "test_command": "npx jest --coverage",
+  "verification_instructions": "1. Run npm run lint (must pass with no errors). 2. Run npx jest --coverage (all tests must pass, coverage thresholds: 90% lines/statements/functions, 80% branches).",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "npm install (node_modules already present)",
+  "environment_constraints": "OPEN_INTERNET - full access. Node.js v22 available. No wx runtime - tests use global wx mock.",
+  "contribution_requirements": "All new code needs tests. Match codebase conventions: CommonJS, single quotes, 2-space indent. Maintain 90%+ coverage.",
+  "key_patterns": "Components: index.js/json/wxml/wxss in miniprogram/components/<name>/. Utils: factory functions exported via module.exports. Tests: describe/it blocks, require source after mocks. Plugins: {name, install(context, options)} pattern. Scripts: Node.js CLI with process.argv, fs/path operations.",
+  "relevant_files": [
+    "miniprogram/core/plugin.js",
+    "miniprogram/plugins/logger-plugin.js",
+    "miniprogram/components/app-card/index.js",
+    "miniprogram/utils/event-bus.js",
+    "miniprogram/utils/websocket.js",
+    "miniprogram/store/index.js",
+    "miniprogram/config/feature-flags.js",
+    "scripts/new-component.js",
+    "scripts/new-page.js",
+    "__tests__/helpers/setup.js",
+    "__tests__/components/app-card.test.js",
+    "templates/components/default/",
+    ".github/workflows/ci.yml",
+    "package.json"
+  ],
+  "directory_structure": "miniprogram/ (app source: utils/, components/, behaviors/, config/, constants/, core/, store/, plugins/, services/, mock/, pages/). __tests__/ (mirrors source). scripts/ (CLI tools). templates/ (scaffolding templates). docs/ (guides)."
+}

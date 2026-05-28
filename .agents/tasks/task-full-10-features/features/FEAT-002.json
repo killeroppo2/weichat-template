@@ -1,0 +1,31 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "CLI Wizard (Feature 1) + Business Starter Kits (Feature 3) + Template Version Upgrade (Feature 7). All scaffolding/generation tools.",
+  "status": "pending",
+  "steps": [
+    "Create scripts/create-app.js - interactive CLI using Node.js readline. Asks: project name, project type (ecommerce/booking/social/tool/content/custom), optional modules to include (checkboxes: websocket, offline, analytics, etc). Reads manifests from miniprogram/manifests/ to understand dependencies. Generates output directory with only selected modules' files copied.",
+    "Create starters/ecommerce/ with: manifest.json, pages/ (product-list, product-detail, cart, checkout - each with index.js/json/wxml/wxss template files), services/ (product.js, cart.js, payment.js), components/ (app-price/index.js+json+wxml+wxss, app-quantity/index.js+json+wxml+wxss). Files should be realistic templates following existing patterns.",
+    "Create starters/booking/ with: manifest.json, pages/ (calendar, time-slots, booking-list, booking-detail), services/ (booking.js, schedule.js), components/ (app-calendar/index.js+json+wxml+wxss, app-time-picker/index.js+json+wxml+wxss).",
+    "Create scripts/template-diff.js - compares current project files against template version. Reads templateVersion from package.json. Categorizes files as 'infrastructure' (scripts/, config/, constants/, core/) vs 'business' (pages/, services/). Outputs diff report.",
+    "Create scripts/template-upgrade.js - generates upgrade report showing what infrastructure files changed between versions. Reads file lists from manifests.",
+    "Add 'templateVersion': '1.0.0' field to package.json.",
+    "Create __tests__/scripts/create-app.test.js testing the non-interactive logic (module resolution, file copying, dependency calculation). Create __tests__/scripts/template-diff.test.js testing file categorization and diff logic.",
+    "Add npm scripts to package.json: 'create-app': 'node scripts/create-app.js', 'template:diff': 'node scripts/template-diff.js', 'template:upgrade': 'node scripts/template-upgrade.js'"
+  ],
+  "acceptance_criteria": [
+    "scripts/create-app.js exists and runs (node scripts/create-app.js --help shows usage)",
+    "starters/ecommerce/ and starters/booking/ exist with manifest.json and realistic template files",
+    "scripts/template-diff.js and scripts/template-upgrade.js exist and run without error",
+    "package.json contains templateVersion field",
+    "Tests pass for create-app and template-diff logic",
+    "npx jest --coverage passes with all thresholds met"
+  ],
+  "verification": [
+    "npx jest --coverage (all tests pass, thresholds met)",
+    "node scripts/create-app.js --help (shows usage info)",
+    "node scripts/template-diff.js (runs without error)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

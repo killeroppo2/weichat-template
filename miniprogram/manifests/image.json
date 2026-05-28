@@ -1,0 +1,8 @@
+{
+  "name": "image",
+  "description": "Image processing utilities including compression and lazy loading helpers",
+  "depends": [],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/image.js"]
+}

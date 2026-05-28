@@ -1,0 +1,8 @@
+{
+  "name": "offline-queue",
+  "description": "Queues requests while offline and replays them when connectivity is restored",
+  "depends": ["event-bus", "network-monitor"],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/offline-queue.js"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "analytics",
+  "description": "Event tracking and performance analytics utilities",
+  "depends": ["event-bus"],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/track.js", "utils/perf.js"]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "websocket",
+  "description": "WebSocket connection manager with auto-reconnect and heartbeat support",
+  "depends": ["event-bus"],
+  "optional": ["network-monitor"],
+  "removable": true,
+  "files": ["utils/websocket.js"]
+}

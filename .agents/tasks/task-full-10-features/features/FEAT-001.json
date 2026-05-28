@@ -1,0 +1,24 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Module Manifest System + Module Check Script (Feature 2 from requirements). Foundation that other features (CLI wizard, starters) depend on.",
+  "status": "in_progress",
+  "steps": [
+    "Create miniprogram/manifests/ directory with manifest.json files for each optional module. Each manifest: {name, description, depends:[], optional:[], removable:boolean, files:[]}. Modules to cover: websocket, offline-queue, network-monitor, circuit-breaker, event-bus, analytics, security, image, theme (config/theme.js + styles/), validator (utils/validator.js + utils/schemas.js), perf, feature-flags, plugin-system",
+    "Create scripts/module-check.js that: lists all modules and their status (present/missing files), calculates removal impact (what other modules depend on it), validates dependency graph (detects cycles, missing deps). Use only fs/path (no external deps). Output formatted table to console.",
+    "Create __tests__/scripts/module-check.test.js testing the core logic: parsing manifests, building dependency graph, detecting cycles, calculating impact. Extract logic into a testable function from scripts/module-check.js (e.g., module.exports at bottom with a conditional)."
+  ],
+  "acceptance_criteria": [
+    "At least 12 manifest.json files exist in miniprogram/manifests/",
+    "scripts/module-check.js runs without error: node scripts/module-check.js",
+    "Tests in __tests__/scripts/module-check.test.js pass",
+    "npm run lint passes with new files",
+    "npx jest --coverage passes with all thresholds met"
+  ],
+  "verification": [
+    "npx jest --coverage (all tests pass, thresholds met)",
+    "node scripts/module-check.js (outputs module list without error)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

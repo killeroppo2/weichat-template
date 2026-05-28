@@ -1,0 +1,8 @@
+{
+  "name": "circuit-breaker",
+  "description": "Implements circuit breaker pattern to prevent cascading failures",
+  "depends": [],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/circuit-breaker.js"]
+}

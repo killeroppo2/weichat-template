@@ -1,0 +1,8 @@
+{
+  "name": "network-monitor",
+  "description": "Monitors network connectivity changes and emits status events",
+  "depends": ["event-bus"],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/network-monitor.js"]
+}

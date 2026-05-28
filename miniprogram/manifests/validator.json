@@ -1,0 +1,8 @@
+{
+  "name": "validator",
+  "description": "Form validation utilities with schema-based rule definitions",
+  "depends": [],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/validator.js", "utils/schemas.js"]
+}

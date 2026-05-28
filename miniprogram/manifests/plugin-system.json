@@ -1,0 +1,8 @@
+{
+  "name": "plugin-system",
+  "description": "Plugin architecture for extending app functionality",
+  "depends": [],
+  "optional": [],
+  "removable": true,
+  "files": ["core/plugin.js", "plugins/"]
+}

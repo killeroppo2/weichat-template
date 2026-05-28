@@ -1,0 +1,8 @@
+{
+  "name": "event-bus",
+  "description": "Publish-subscribe event system for decoupled module communication",
+  "depends": [],
+  "optional": [],
+  "removable": true,
+  "files": ["utils/event-bus.js"]
+}

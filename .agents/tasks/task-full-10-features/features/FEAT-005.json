@@ -1,0 +1,38 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Plugin Marketplace Infrastructure (Feature 9) + Multi-Platform Adaptation Layer (Feature 10).",
+  "status": "pending",
+  "steps": [
+    "Create plugins/ directory (top-level, alongside miniprogram/) with 3 example plugins following the pattern in miniprogram/plugins/logger-plugin.js:",
+    "Create plugins/wx-share/ with: index.js (plugin that hooks onNavigate to auto-setup share config, provides setShareInfo/getShareInfo methods), manifest.json ({name, description, hooks:[], provides:[], requires:[]}), README.md (brief usage doc).",
+    "Create plugins/wx-pay/ with: index.js (payment flow skeleton plugin - hooks onRequest to tag payment requests, provides createOrder/queryOrder/closeOrder stubs), manifest.json, README.md.",
+    "Create plugins/wx-location/ with: index.js (location services plugin - provides getLocation/watchLocation/stopWatch stubs, hooks onError for location permission failures), manifest.json, README.md.",
+    "Create scripts/plugin-add.js - CLI script that copies a plugin from plugins/<name>/ into miniprogram/plugins/<name>/ and registers it. Takes plugin name as argument.",
+    "Create scripts/plugin-remove.js - CLI script that removes a plugin from miniprogram/plugins/<name>/. Takes plugin name as argument.",
+    "Create miniprogram/platform/index.js - Platform detection + unified API export. Detects wx/my/tt environment. Returns platform adapter.",
+    "Create miniprogram/platform/abstract.js - Abstract interface definition. Documents required methods: request, getStorage/setStorage/removeStorage, navigateTo/redirectTo/reLaunch/switchTab/navigateBack, login, requestPayment, share.",
+    "Create miniprogram/platform/wx.js - WeChat implementation wrapping wx.* calls. Default adapter. Implements all methods from abstract.",
+    "Create miniprogram/platform/adapters/alipay.js - Alipay stub implementing the abstract interface with my.* calls (stub implementations that throw 'not implemented' or provide basic mapping).",
+    "Create miniprogram/platform/adapters/tt.js - TikTok/Douyin stub implementing abstract interface with tt.* calls.",
+    "Create tests: __tests__/plugins/wx-share.test.js, __tests__/plugins/wx-pay.test.js, __tests__/plugins/wx-location.test.js, __tests__/scripts/plugin-add.test.js, __tests__/scripts/plugin-remove.test.js, __tests__/platform/index.test.js, __tests__/platform/wx.test.js, __tests__/platform/adapters.test.js. Tests should verify plugin install/hook behavior, platform detection logic, and script file operations.",
+    "Add npm scripts: 'plugin:add': 'node scripts/plugin-add.js', 'plugin:remove': 'node scripts/plugin-remove.js'"
+  ],
+  "acceptance_criteria": [
+    "plugins/ directory has wx-share/, wx-pay/, wx-location/ each with index.js, manifest.json, README.md",
+    "scripts/plugin-add.js and scripts/plugin-remove.js exist and handle arguments",
+    "miniprogram/platform/ has index.js, abstract.js, wx.js, adapters/alipay.js, adapters/tt.js",
+    "Platform index.js defaults to wx adapter and exports unified API",
+    "All plugin tests verify hook registration and method exposure",
+    "All platform tests verify detection logic and wx adapter functionality",
+    "npx jest --coverage passes with all thresholds met",
+    "npm run lint passes"
+  ],
+  "verification": [
+    "npx jest --coverage (all tests pass, thresholds met)",
+    "npm run lint (passes)",
+    "node scripts/plugin-add.js --help (shows usage)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

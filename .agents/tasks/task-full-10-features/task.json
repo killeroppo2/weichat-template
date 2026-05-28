@@ -1,0 +1,7 @@
+{
+  "task_id": "task-full-10-features",
+  "task_description": "Implement all 10 improvement directions for the WeChat miniprogram template: Module Manifests, CLI Wizard, Business Starters, Component Library, DevTools, Auto Docs, Template Upgrade, Quality Gates, Plugin Marketplace, Multi-Platform Adaptation.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null
+}
