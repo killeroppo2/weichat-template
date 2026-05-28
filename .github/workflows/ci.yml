@@ -24,3 +24,15 @@ jobs:
 
       - name: Test with coverage
         run: npx jest --coverage --passWithNoTests
+
+      - name: Check circular dependencies
+        run: node scripts/check-circular.js
+
+      - name: Check bundle size
+        run: node scripts/check-bundle-size.js
+
+      - name: Check API consistency
+        run: node scripts/check-api-consistency.js
+
+      - name: Generate docs (validation)
+        run: node scripts/generate-docs.js

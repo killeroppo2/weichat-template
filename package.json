@@ -15,7 +15,11 @@
     "lint": "eslint miniprogram/ scripts/",
     "format": "prettier --write miniprogram/ scripts/",
     "test": "jest",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "check:circular": "node scripts/check-circular.js",
+    "check:size": "node scripts/check-bundle-size.js",
+    "check:api": "node scripts/check-api-consistency.js",
+    "docs:generate": "node scripts/generate-docs.js"
   },
   "lint-staged": {
     "*.js": [

@@ -8,3 +8,4 @@ cloudfunctions/**/node_modules/
 project.private.config.json
 dist/
 coverage/
+docs/api/

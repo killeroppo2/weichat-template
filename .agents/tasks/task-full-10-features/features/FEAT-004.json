@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Quality Gates in CI (Feature 8) + Auto Documentation Generation (Feature 6). Scripts and CI enhancements.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create scripts/check-circular.js - Scans miniprogram/**/*.js for require() calls, builds dependency graph, detects circular dependencies using DFS. Outputs list of cycles found. Exit code 1 if cycles found. Uses only fs/path + regex parsing.",
     "Create scripts/check-bundle-size.js - Counts total JS bytes in miniprogram/ (excluding node_modules). Configurable threshold (default 500KB). Exit code 1 if over threshold. Reports per-directory breakdown.",
