@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Complete test coverage for all utils modules (auth, router, request, cloud, feedback, logger, track, list, form, upload) - these form the backbone of the template and must be tested to 90%+ coverage each.",
+  "status": "completed",
+  "steps": [
+    "Create __tests__/utils/auth.test.js: Test hasValidSession() returns true when session with openid exists in storage, false otherwise. Test ensureAuthorized() with various options - redirect=true triggers navigation to LOGIN route, redirect=false returns false without navigation, custom redirectTo is passed through. Mock getCachedUserSession from services/user.",
+    "Create __tests__/utils/router.test.js: Test buildUrl with and without params, with empty/null/undefined params filtered. Test navigateTo, redirectTo, reLaunch, switchTab, navigateBack all call correct wx method with correct URL. Test navigateToSmart routes tab pages to switchTab and non-tab pages to navigateTo. Test error rejection path.",
+    "Create __tests__/utils/request.test.js: Test normalizeUrl with absolute URLs, relative URLs, empty baseUrl. Test buildHeaders with and without auth. Test request() success path resolves with data. Test 401 triggers handleUnauthorized. Test network failure rejects with NETWORK_ERROR. Test normalizeResponsePayload with standard and non-standard payloads. Mock wx.request, getCurrentPages, config.getRuntimeConfig.",
+    "Create __tests__/utils/cloud.test.js: Test initCloud() when wx.cloud is undefined returns available:false. Test initCloud() initializes only once (idempotent). Test getEnvId() with configured and default env IDs. Test callFunction() calls wx.cloud.callFunction with correct params. Test callFunction() without initialization triggers initCloud first.",
+    "Create __tests__/utils/feedback.test.js: Test showSuccess/showError/showLoading/hideLoading call correct wx methods with correct params. Test confirm() resolves with true on confirm, false on cancel, rejects on fail.",
+    "Create __tests__/utils/logger.test.js: Test log() with level error calls console.error, warn calls console.warn, info calls console.log. Test info/warn/error convenience methods. Verify payload structure includes level, message, meta, timestamp.",
+    "Create __tests__/utils/track.test.js: Test track() calls logger.info with correct event format 'track:{eventName}' and payload.",
+    "Create __tests__/utils/list.test.js: Test createPagination() with defaults and custom params. Test normalizeListResponse() with valid data and empty/missing data.",
+    "Create __tests__/utils/form.test.js: Test pickFields() extracts specified fields only. Test trimFormValues() trims strings, leaves non-strings unchanged, handles empty object.",
+    "Create __tests__/utils/upload.test.js: Test mockUploadFile resolves with url and name. Test cloudUploadFile calls wx.cloud.uploadFile. Test uploadFile() dispatches to mock or cloud based on config. Mock config.getRuntimeConfig to control feature flag.",
+    "Run npx jest --coverage and verify all utils have 90%+ line coverage."
+  ],
+  "acceptance_criteria": [
+    "All test files in __tests__/utils/ pass (exit 0)",
+    "Each util module shows 90%+ line coverage in the coverage report",
+    "Tests verify intent: auth tests check that unauthorized users get redirected, request tests check that 401 triggers re-login flow, upload tests check that feature flag controls provider selection",
+    "No test depends on real wx runtime or network"
+  ],
+  "verification": [
+    "Run 'npx jest --coverage __tests__/utils/' - all tests pass, coverage per file is 90%+"
+  ],
+  "blocked_reason": null,
+  "findings": "All 129 tests pass across 11 test suites. Every listed utils module (auth, router, request, cloud, feedback, logger, track, list, form, upload) achieves 100% line and function coverage. Branch coverage: auth 100%, cloud 94%, feedback 100%, form 100%, list 100%, logger 100%, request 86.53%, router 86.66%, track 100%, upload 100%. The global coverage threshold (90%) still fails because non-utils files (behaviors, components, services, store) are not yet tested - those are scope of FEAT-003 through FEAT-005. The permission.js file in utils/ was not in scope and remains untested. Use 'npx jest __tests__/utils/' without --coverage flag to skip threshold enforcement when running only utils tests."
+}

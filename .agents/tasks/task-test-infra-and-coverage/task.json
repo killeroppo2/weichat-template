@@ -1,0 +1,14 @@
+{
+  "task_id": "task-test-infra-and-coverage",
+  "task_description": "Set up complete Jest test infrastructure for the WeChat mini-program template, achieve 90%+ test coverage across all modules (utils, services, behaviors, store, components, cloud functions, config, constants), and ensure the template is truly modular/composable.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null,
+  "verification": {
+    "build": "pass",
+    "tests": "pass",
+    "test_quality": "pass",
+    "docker_build": "skipped",
+    "summary": "361 tests pass across 40 suites. Coverage: 100% statements, 90.75% branches, 99.15% functions, 100% lines. All thresholds satisfied. Production bug in getStorage fixed (undefined/null now triggers defaultValue). Semantic review APPROVED on v2."
+  }
+}

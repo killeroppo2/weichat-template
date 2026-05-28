@@ -7,3 +7,4 @@ cloudfunctions/**/node_modules/
 .codex/
 project.private.config.json
 dist/
+coverage/
