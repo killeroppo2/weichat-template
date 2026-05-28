@@ -97,6 +97,24 @@ global.wx = {
     relativeToViewport: jest.fn().mockReturnThis(),
     observe: jest.fn(),
     disconnect: jest.fn()
+  }),
+
+  // WebSocket
+  connectSocket: jest.fn().mockImplementation(function () {
+    var handlers = {}
+    return {
+      onOpen: function (cb) { handlers.open = cb },
+      onMessage: function (cb) { handlers.message = cb },
+      onError: function (cb) { handlers.error = cb },
+      onClose: function (cb) { handlers.close = cb },
+      send: jest.fn(),
+      close: jest.fn().mockImplementation(function () {
+        if (handlers.close) {
+          setTimeout(function () { handlers.close({}) }, 0)
+        }
+      }),
+      _handlers: handlers
+    }
   })
 };
 
