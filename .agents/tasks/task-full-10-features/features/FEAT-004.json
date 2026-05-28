@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Quality Gates in CI (Feature 8) + Auto Documentation Generation (Feature 6). Scripts and CI enhancements.",
-  "status": "in_progress",
+  "status": "completed",
   "steps": [
     "Create scripts/check-circular.js - Scans miniprogram/**/*.js for require() calls, builds dependency graph, detects circular dependencies using DFS. Outputs list of cycles found. Exit code 1 if cycles found. Uses only fs/path + regex parsing.",
     "Create scripts/check-bundle-size.js - Counts total JS bytes in miniprogram/ (excluding node_modules). Configurable threshold (default 500KB). Exit code 1 if over threshold. Reports per-directory breakdown.",
@@ -28,5 +28,5 @@
     "node scripts/generate-docs.js (generates docs/api/)"
   ],
   "blocked_reason": null,
-  "findings": ""
+  "findings": "All 4 scripts work correctly on the codebase. check-circular exits 0 (no circular deps), check-bundle-size reports 125KB (well under 500KB threshold), check-api-consistency passes, generate-docs produces 52 markdown files. Added docs/api/ to .gitignore since it is generated output. The extractComponentInfo function uses brace-counting for reliable property extraction."
 }
