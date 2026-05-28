@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Expanded Component Library (Feature 4): 8 new components with full tests. Plus Store DevTools (Feature 5).",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create miniprogram/components/app-modal/ (index.js/json/wxml/wxss) - Custom modal with show/hide, slots for header/body/footer, mask click to close, animation class. Properties: visible(Boolean), title(String), showClose(Boolean). Events: close, confirm.",
     "Create miniprogram/components/app-tabs/ (index.js/json/wxml/wxss) - Tab switching with lazy rendering. Properties: tabs(Array), activeIndex(Number), lazy(Boolean). Events: change. Methods: switchTab.",

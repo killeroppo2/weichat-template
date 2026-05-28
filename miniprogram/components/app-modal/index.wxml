@@ -1,0 +1,14 @@
+<view class="modal-mask" wx:if="{{visible}}" bindtap="onMaskTap">
+  <view class="modal-container" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">{{title}}</text>
+      <view class="modal-close" wx:if="{{showClose}}" bindtap="onClose">×</view>
+    </view>
+    <view class="modal-body">
+      <slot />
+    </view>
+    <view class="modal-footer">
+      <slot name="footer" />
+    </view>
+  </view>
+</view>

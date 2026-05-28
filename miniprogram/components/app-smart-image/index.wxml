@@ -1,0 +1,14 @@
+<view class="smart-image">
+  <image
+    wx:if="{{currentSrc}}"
+    class="image {{loaded ? 'loaded' : ''}}"
+    src="{{currentSrc}}"
+    mode="{{mode}}"
+    lazy-load="{{lazy}}"
+    bindload="onLoad"
+    binderror="onError"
+  />
+  <view class="placeholder" wx:if="{{!loaded && placeholder}}">
+    <image src="{{placeholder}}" mode="aspectFill" />
+  </view>
+</view>

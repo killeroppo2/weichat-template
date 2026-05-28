@@ -1,0 +1,16 @@
+<view class="action-sheet-mask" wx:if="{{visible}}" bindtap="onCancel">
+  <view class="action-sheet-container" catchtap="">
+    <view
+      wx:for="{{actions}}"
+      wx:key="index"
+      class="action-item"
+      data-index="{{index}}"
+      bindtap="onSelect"
+    >
+      <text>{{item.text || item}}</text>
+    </view>
+    <view class="action-cancel" bindtap="onCancel">
+      <text>{{cancelText}}</text>
+    </view>
+  </view>
+</view>

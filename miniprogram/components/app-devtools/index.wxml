@@ -1,0 +1,26 @@
+<view class="devtools" wx:if="{{enabled}}">
+  <view class="devtools-toggle" bindtap="toggle">
+    <text>DevTools</text>
+  </view>
+  <view class="devtools-panel" wx:if="{{visible}}">
+    <view class="devtools-header">
+      <text class="devtools-title">DevTools</text>
+      <view class="devtools-actions">
+        <text bindtap="refresh">Refresh</text>
+        <text bindtap="toggle">Close</text>
+      </view>
+    </view>
+    <view class="devtools-section">
+      <text class="section-title">Store State</text>
+      <text class="section-content">{{storeState}}</text>
+    </view>
+    <view class="devtools-section">
+      <text class="section-title">Event History ({{eventHistory.length}})</text>
+      <text class="section-content">{{eventHistory}}</text>
+    </view>
+    <view class="devtools-section">
+      <text class="section-title">Request Log ({{requestLog.length}})</text>
+      <text class="section-content">{{requestLog}}</text>
+    </view>
+  </view>
+</view>

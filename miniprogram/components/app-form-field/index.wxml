@@ -1,0 +1,11 @@
+<view class="form-field">
+  <view class="field-label" wx:if="{{label}}">
+    <text class="label-text">{{label}}</text>
+    <text class="label-required" wx:if="{{required}}">*</text>
+  </view>
+  <view class="field-content">
+    <slot />
+  </view>
+  <text class="field-hint" wx:if="{{hint && !error}}">{{hint}}</text>
+  <text class="field-error" wx:if="{{error}}">{{error}}</text>
+</view>

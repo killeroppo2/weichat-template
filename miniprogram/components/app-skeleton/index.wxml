@@ -1,0 +1,10 @@
+<view class="skeleton {{animated ? 'animated' : ''}}">
+  <view class="skeleton-avatar" wx:if="{{avatar}}"></view>
+  <view class="skeleton-content">
+    <view
+      wx:for="{{rowArray}}"
+      wx:key="*this"
+      class="skeleton-row"
+    ></view>
+  </view>
+</view>

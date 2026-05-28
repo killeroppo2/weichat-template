@@ -1,0 +1,16 @@
+<view class="tabs-wrap">
+  <view class="tabs-header">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="index"
+      class="tab-item {{activeIndex === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      <text>{{item}}</text>
+    </view>
+  </view>
+  <view class="tabs-content">
+    <slot />
+  </view>
+</view>

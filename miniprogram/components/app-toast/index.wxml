@@ -1,0 +1,3 @@
+<view class="toast toast-{{type}}" wx:if="{{visible}}">
+  <text class="toast-message">{{message}}</text>
+</view>

@@ -1,0 +1,25 @@
+.tabs-wrap {
+  width: 100%;
+}
+
+.tabs-header {
+  display: flex;
+  border-bottom: 1rpx solid #e2e8f0;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #64748b;
+}
+
+.tab-item.active {
+  color: #0f766e;
+  border-bottom: 4rpx solid #0f766e;
+}
+
+.tabs-content {
+  padding: 24rpx 0;
+}
